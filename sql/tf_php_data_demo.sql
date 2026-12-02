@@ -16,12 +16,12 @@ VALUES
 INSERT INTO
     users_login (id_user, usuario, password_hash, rol)
 VALUES
-    (1, 'admin1', '$2y$10$IWHwxUv5oq5dk8EQwAT7qeYN9.1mh8.GPyz6KZnc9J7occ8qMRy/i', 'admin'),
-    (2, 'admin2', '$2y$10$MkdxJiMCcofVx4UZIWKoW.0LZneqqSRsfMHTlxB6boxOc7/MwEocy', 'admin'),
-    (3, 'admin3', '$2y$10$oMBzG4Qzdiev19cL/qWVk.kBnkA3qyVl32UL0rsU0oxXWTa0A2S7C', 'admin'),
-    (4, 'user1', '$2y$10$m9O4SnXDGgQTmhPei4rnseZfJUbf9cn0MdF.GyFyq3VfE.AwE1Uqq', 'user'),
-    (5, 'user2', '$2y$10$TZRgv0wTRchSTEmMfqLNy.Vz30AsX8al/tlmWP6QkSLWCXrrkC3g2', 'user'),
-    (6, 'user3', '$2y$10$fnCp80cEi7K4MY9Qa2jSNeROKeEOKYXzZhn37IpV/uOJlUCBxWQKq', 'user');
+    (1, 'admin1', '$2y$10$Ldcvj0HoDhBgVhA3li0P..HIM9Rp1v8IAGEPhgZImrbanXiJGOchO', 'admin'),
+    (2, 'admin2', '$2y$10$Ldcvj0HoDhBgVhA3li0P..HIM9Rp1v8IAGEPhgZImrbanXiJGOchO', 'admin'),
+    (3, 'admin3', '$2y$10$Ldcvj0HoDhBgVhA3li0P..HIM9Rp1v8IAGEPhgZImrbanXiJGOchO', 'admin'),
+    (4, 'user1', '$2y$10$Ldcvj0HoDhBgVhA3li0P..HIM9Rp1v8IAGEPhgZImrbanXiJGOchO', 'user'),
+    (5, 'user2', '$2y$10$Ldcvj0HoDhBgVhA3li0P..HIM9Rp1v8IAGEPhgZImrbanXiJGOchO', 'user'),
+    (6, 'user3', '$2y$10$Ldcvj0HoDhBgVhA3li0P..HIM9Rp1v8IAGEPhgZImrbanXiJGOchO', 'user');
 
 /* Se insertan citas de demo en la tabla 'citas' */
 INSERT INTO
@@ -30,11 +30,11 @@ VALUES
     (4, '2026-03-03 10:00:00', "Este es el motivo de la cita demo 1 del usuario 'Demo nombre user 1'."),
     (4, '2026-06-06 11:15:00', "Este es el motivo de la cita demo 2 del usuario 'Demo nombre user 1'."),
     (4, '2026-09-09 12:30:00', "Este es el motivo de la cita demo 3 del usuario 'Demo nombre user 1'."),
-    (4, '2026-10-10 13:45:00', "Este es el motivo de la cita demo 4 del usuario 'Demo nombre user 1'."),
-    (4, '2026-11-11 15:00:00', "Este es el motivo de la cita demo 5 del usuario 'Demo nombre user 1'."),
-    (4, '2026-12-12 16:15:00', "Este es el motivo de la cita demo 6 del usuario 'Demo nombre user 1'."),
-    (5, '2026-10-10 10:30:00', "Este es el motivo de la cita demo 1 del usuario 'Demo nombre user 2'."),
-    (5, '2026-11-11 11:45:00', "Este es el motivo de la cita demo 2 del usuario 'Demo nombre user 2'.");
+    (4, '2026-12-12 13:45:00', "Este es el motivo de la cita demo 4 del usuario 'Demo nombre user 1'."),
+    (4, '2027-01-15 15:00:00', "Este es el motivo de la cita demo 5 del usuario 'Demo nombre user 1'."),
+    (4, '2027-02-18 16:15:00', "Este es el motivo de la cita demo 6 del usuario 'Demo nombre user 1'."),
+    (5, '2026-12-21 10:30:00', "Este es el motivo de la cita demo 1 del usuario 'Demo nombre user 2'."),
+    (5, '2027-01-24 11:45:00', "Este es el motivo de la cita demo 2 del usuario 'Demo nombre user 2'.");
 
 /* Se insertan noticias de demo en la tabla 'noticias' */
 INSERT INTO

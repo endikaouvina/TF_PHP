@@ -1,9 +1,7 @@
-/* Se desactiva el espacio de la barra de scroll que Bootstrap reserva siempre */
+/* Se sobrescriben estilos de Bootstrap */
 :root {
     scrollbar-gutter: auto;
 }
-
-/* Se sobrescriben estilos de Bootstrap */
 .nav .nav-link.fg-white:hover {
     color: var(--bs-theme-fg, var(--bs-nav-link-active-color));
 }
@@ -11,9 +9,12 @@
 .invalid-feedback {
     display: block;
 }
+div.form-floating:has(textarea) {
+    --bs-form-floating-height: 100px;
+}
 
 @media (width >= 1024px) {
-    .alert {
+    .d-flex > .alert {
         width: 50%;
     }
 }

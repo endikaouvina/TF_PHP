@@ -6,9 +6,9 @@ Se trata de un sitio web en el que cualquier visitante se puede registrar como u
 
 En el archivo `sql/tf_php_data_demo.sql`, se incluyen instrucciones con datos demo para poder acceder y explorar todo el sitio web. Los datos de acceso a los diferentes administradores y usuarios son los siguientes:
 
-- Usuario: `admin1`, contraseña: `admin1` (rol: `admin`).
-- Usuario: `admin2`, contraseña: `admin2` (rol: `admin`).
-- Usuario: `admin3`, contraseña: `admin3` (rol: `admin`).
-- Usuario: `user1`, contraseña: `user1` (rol: `user`).
-- Usuario: `user2`, contraseña: `user2` (rol: `user`).
-- Usuario: `user3`, contraseña: `user3` (rol: `user`).
+- Usuario: `admin1`, contraseña: `aA1+++++++++` (rol: `admin`).
+- Usuario: `admin2`, contraseña: `aA1+++++++++` (rol: `admin`).
+- Usuario: `admin3`, contraseña: `aA1+++++++++` (rol: `admin`).
+- Usuario: `user1`, contraseña: `aA1+++++++++` (rol: `user`).
+- Usuario: `user2`, contraseña: `aA1+++++++++` (rol: `user`).
+- Usuario: `user3`, contraseña: `aA1+++++++++` (rol: `user`).

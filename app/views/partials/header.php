@@ -24,6 +24,9 @@ declare(strict_types=1);
                     </a>
                 <?php endif; ?>
                 <?php if (Auth::isLogin()): ?>
+                    <a href="<?= BASE_PATH ?>citaciones.php" class="nav-link <?= $appointmentsActive ?? 'fg-white' ?>">
+                        <i class="fa-solid fa-calendar-days"></i> Citaciones
+                    </a>
                     <a href="<?= BASE_PATH ?>perfil.php" class="nav-link <?= $profileActive ?? 'fg-white' ?>">
                         <i class="fa-solid fa-user"></i> Perfil
                     </a>

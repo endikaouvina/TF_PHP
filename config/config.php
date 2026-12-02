@@ -41,6 +41,12 @@ define('FORM_PASS_MIN_RANGE', 12);
 define('FORM_PASS_MAX_RANGE', 40);
 define('FORM_PASS_SYMBOLS', ' ' . preg_quote('¡!¿?(){}[]/\\<>,;.:-_|\'"´`¨^@#$%&=*+·~¬€', '/'));
 define('FORM_PASS_REGEXP', '/\A(?=.*\p{Ll})(?=.*\p{Lu})(?=.*[0-9])(?=.*[' . FORM_PASS_SYMBOLS . '])' . '[\p{L}0-9' . FORM_PASS_SYMBOLS . ']{' . FORM_PASS_MIN_RANGE . ',' . FORM_PASS_MAX_RANGE . '}\z/u');
+define('FORM_TIME_MIN_HOUR', 10);
+define('FORM_TIME_MAX_HOUR', 17);
+define('FORM_TIME_INTERVAL', 15);
+define('FORM_REASON_MIN_RANGE', 1);
+define('FORM_REASON_MAX_RANGE', 1000);
+define('FORM_REASON_REGEXP', '/\A(?=.*\p{L}).{' . FORM_REASON_MIN_RANGE . ',' . FORM_REASON_MAX_RANGE . '}\z/su');
 
 // Se protege la cookie de sesión
 ini_set('session.use_strict_mode', '1');

@@ -21,6 +21,37 @@ class FormValidator {
             ];
         }
 
+        // Se comprueba que el dato recibido tenga codificación UTF-8
+        if (!mb_check_encoding($inputValue, SITE_CODIFICATION)) {
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'inputValue' => '',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'El campo tiene caracteres no válidos.'
+            ];
+        }
+
+        // Se sanea el dato
+        if ($inputName === 'tel') {
+            $inputValue = trim(preg_replace('/[\s.\-()]/', '', $inputValue));
+        } elseif ($inputName === 'reason') {
+            $inputValue = str_replace(["\r\n", "\r"], "\n", $inputValue);
+            $inputValue = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $inputValue);
+            $inputValue = preg_replace('/\h+/u', ' ', $inputValue);
+            $inputValue = preg_replace('/ ?\n ?/', "\n", $inputValue);
+            $inputValue = preg_replace('/\n{3,}/', "\n\n", $inputValue);
+            $inputValue = trim($inputValue);
+        } elseif ($inputName !== 'pass1' && $inputName !== 'pass2') {
+            $inputValue = trim(preg_replace('/\s+/u', ' ', $inputValue));
+        }
+
+        // Se convierte a minúsculas el campo 'Rol'
+        if ($inputName === 'rol') {
+            $inputValue = strtolower($inputValue);
+        }
+
         // Se comprueba que el dato no esté vacío y se retorna null si el campo está vacío y es 'Dirección' (ya que no es obligatorio rellenarlo) o el array correspondiente si es otro campo
         if ($inputValue === '') {
             if ($inputName === 'address') {
@@ -37,45 +68,37 @@ class FormValidator {
             }
         }
 
-        // Se sanea el dato y se calcula su longitud de caracteres
-        if ($inputName === 'tel') {
-            $inputValue = trim(preg_replace('/[\s.\-()]/', '', $inputValue));
-        } elseif ($inputName !== 'pass1' && $inputName !== 'pass2') {
-            $inputValue = trim(preg_replace('/\s+/u', ' ', $inputValue));
-            if ($inputName === 'rol') {
-                $inputValue = strtolower($inputValue);
+        // Si el campo no es una fecha, sexo, rol, tiempo o id, se calcula la longitud de caracteres y se comprueba que sea una longitud permitida; en el caso de contraseñas, se calcula también la longitud de bytes
+        if (!in_array($inputName, ['birth', 'sex', 'rol', 'date', 'time', 'idAppointment'], true)) {
+            $length = mb_strlen($inputValue, SITE_CODIFICATION);
+
+            if (($inputName === 'pass1' || $inputName === 'pass2') && ($length < $minRange || $length > $maxRange || strlen($inputValue) > 72)) {
+                return [
+                    'validated' => false,
+                    'inputName' => $inputName,
+                    'inputClass' => 'is-invalid',
+                    'inputValue' => $inputValue,
+                    'feedbackClass' => 'invalid-feedback',
+                    'feedbackMessage' => 'El campo tiene que tener entre ' . $minRange . ' y ' . $maxRange . ' caracteres, y un máximo de 72 bytes. Ten en cuenta que las letras con tildes, la ñ y la ç, en minúsculas o en mayúsculas, y los símbolos ¡ ¿ ´ "· ¬ cuentan como 2 bytes. Y el € y letras de algunos alfabetos, como el chino o el japonés, cuentan como 3 bytes.'
+                ];
+            } elseif ($length < $minRange || $length > $maxRange) {
+                return [
+                    'validated' => false,
+                    'inputName' => $inputName,
+                    'inputClass' => 'is-invalid',
+                    'inputValue' => $inputValue,
+                    'feedbackClass' => 'invalid-feedback',
+                    'feedbackMessage' => 'El campo tiene que tener entre ' . $minRange . ' y ' . $maxRange . ' caracteres.'
+                ];
             }
         }
 
-        $length = mb_strlen($inputValue, SITE_CODIFICATION);
-
-        // Se comprueba que el dato tenga la longitud permitida, excepto en los campos 'Fecha de nacimiento', 'Sexo' y 'Rol', y, en el caso de contraseñas, también de bytes
-        if (($inputName === 'pass1' || $inputName === 'pass2') && ($length < $minRange || $length > $maxRange || strlen($inputValue) > 72)) {
-            return [
-                'validated' => false,
-                'inputName' => $inputName,
-                'inputClass' => 'is-invalid',
-                'inputValue' => $inputValue,
-                'feedbackClass' => 'invalid-feedback',
-                'feedbackMessage' => 'El campo tiene que tener entre ' . $minRange . ' y ' . $maxRange . ' caracteres, y un máximo de 72 bytes. Ten en cuenta que las letras con tildes, la ñ y la ç, en minúsculas o en mayúsculas, y los símbolos ¡ ¿ ´ "· ¬ cuentan como 2 bytes. Y el € y letras de algunos alfabetos, como el chino o el japonés, cuentan como 3 bytes.'
-            ];
-        } elseif ($inputName !== 'birth' && $inputName !== 'sex' && $inputName !== 'rol' && ($length < $minRange || $length > $maxRange)) {
-            return [
-                'validated' => false,
-                'inputName' => $inputName,
-                'inputClass' => 'is-invalid',
-                'inputValue' => $inputValue,
-                'feedbackClass' => 'invalid-feedback',
-                'feedbackMessage' => 'El campo tiene que tener entre ' . $minRange . ' y ' . $maxRange . ' caracteres.'
-            ];
-        }
-
-        // Se valida el dato con el filtro FILTER_VALIDATE_EMAIL si es un email, con la función checkdate() si es una fecha, con un listado definido si es el sexo o el rol, o con su expresión regular si es otro campo
+        // Se valida el dato con el filtro FILTER_VALIDATE_EMAIL si es un email, con la función checkdate() si es una fecha, con un listado definido si es el sexo o el rol, con comprobaciones si es una hora, con el filtro FILTER_VALIDATE_INT si es un id, o con su expresión regular si es otro campo, excepto con
         $valueValidated = false;
 
         if ($inputName === 'email') {
             $valueValidated = filter_var($inputValue, FILTER_VALIDATE_EMAIL);
-        } elseif ($inputName === 'birth') {
+        } elseif ($inputName === 'birth' || $inputName === 'date') {
             $date = explode('/', str_replace(['-', '.'], '/', $inputValue));
 
             if (count($date) === 3 && checkdate((int) $date[1], (int) $date[0], (int) $date[2])) {
@@ -95,6 +118,14 @@ class FormValidator {
             if (in_array($inputValue, ['admin', 'user'], true)) {
                 $valueValidated = $inputValue;
             }
+        } elseif ($inputName === 'time') {
+            $time = DateTime::createFromFormat('!' . 'H:i', $inputValue);
+
+            if ($time !== false && $time->format('H:i') === $inputValue) {
+                $valueValidated = $inputValue;
+            }
+        } elseif ($inputName === 'idAppointment') {
+            $valueValidated = filter_var($inputValue, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         } else {
             $valueValidated = filter_var($inputValue, FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => $regExp]]);
         }
@@ -133,7 +164,7 @@ class FormValidator {
 
     }
 
-    // Se define el método 'validateForm()', que validará cualquier formulario del sitio web
+    // Se define el método 'validateForm()', que validará cualquier formulario de tipo usuario
     public static function validateForm(string $formType, mixed $userName, mixed $pass1, mixed $pass2 = '', mixed $name = '', mixed $surname = '', mixed $email = '', mixed $tel = '', mixed $birth = '', mixed $address = '', mixed $sex = '', mixed $rol = ''): array {
 
         // Se declara la variable '$feedback', que recogerá textos y clases que devolverá a la función principal
@@ -189,6 +220,59 @@ class FormValidator {
             $feedback['userName']['inputClass'] = 'is-invalid';
             $feedback['userName']['feedbackClass'] = 'invalid-feedback';
             $feedback['userName']['feedbackMessage'] = 'El campo tiene un formato correcto, pero ya hay un usuario con el nombre de usuario introducido.';
+        }
+
+        return $feedback;
+    }
+
+    // Se define el método 'validateAppointmentForm()', que validará cualquier formulario de tipo cita
+    public static function validateAppointmentForm(mixed $date, mixed $time, mixed $reason, mixed $idAppointment): array {
+
+        // Se declara la variable '$feedback', que recogerá textos y clases que devolverá a la función principal
+        $feedback = [];
+
+        // Se valida cada dato del formulario y se añade su feedback a la variable '$feedback'
+        $feedback['date'] = self::validateValue('date', $date, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una fecha válida, en formato dd/mm/aaaa, separada por barra (/), por guion (-) o por punto (.).");
+
+        $feedback['time'] = self::validateValue('time', $time, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una hora válida, en formato mm/hh, separada por dos puntos (:).");
+
+        $feedback['reason'] = self::validateValue('reason', $reason, FORM_REASON_MIN_RANGE, FORM_REASON_MAX_RANGE, FORM_REASON_REGEXP, "El campo tiene caracteres no permitidos.");
+
+        $feedback['idAppointment'] = self::validateValue('idAppointment', $idAppointment, 0, 0, '', 'No se ha recibido un id válido.');
+
+        // Si la hora tiene un formato válido, se comprueba que sea una hora válida para recibir citas
+        if ($feedback['time']['validated']) {
+            $times = [];
+
+            for ($h = FORM_TIME_MIN_HOUR; $h <= FORM_TIME_MAX_HOUR; $h++) {
+                for ($m = 0; $m <= 59; $m += FORM_TIME_INTERVAL) {
+                    $time = $h . ':' . ($m === 0 ? '0' : '') . $m;
+                    array_push($times, $time);
+                }
+            }
+
+            if (!in_array($feedback['time']['inputValue'], $times, true)) {
+                $feedback['time']['validated'] = false;
+                $feedback['time']['inputClass'] = 'is-invalid';
+                $feedback['time']['feedbackClass'] = 'invalid-feedback';
+                $feedback['time']['feedbackMessage'] = 'El campo tiene un formato correcto, pero la hora no está permitida. Tiene que ser una hora entre las ' . $times[0] . ' y las ' . $times[count($times) - 1] . ' cada ' . FORM_TIME_INTERVAL . ' minutos.';
+            }
+
+            // Si la fecha también tiene formato válido, se guarda la fecha completa en una nueva clave de la variable '$feedback'
+            if ($feedback['date']['validated']) {
+                $feedback['dateTime'] = $feedback['date']['inputValue'] . ' ' . $feedback['time']['inputValue'] . ':00';
+            }
+        }
+
+        // Si la fecha y hora seleccionadas ya han pasado, se cambian las claves necesarias en la variable '$feedback' para informar de ello
+        if ($feedback['dateTime'] < date('Y-m-d H:i:s')) {
+            $feedback['date']['inputClass'] = 'is-invalid';
+            $feedback['date']['feedbackClass'] = 'invalid-feedback';
+            $feedback['date']['feedbackMessage'] = 'El campo tiene un formato correcto, pero la fecha y hora seleccionadas ya han pasado. Tiene que ser una fecha y hora en futuro.';
+            $feedback['time']['validated'] = false;
+            $feedback['time']['inputClass'] = 'is-invalid';
+            $feedback['time']['feedbackClass'] = 'invalid-feedback';
+            $feedback['time']['feedbackMessage'] = 'El campo tiene un formato correcto, pero la fecha y hora seleccionadas ya han pasado. Tiene que ser una fecha y hora en futuro.';
         }
 
         return $feedback;
