@@ -230,7 +230,7 @@ class FormValidator {
     }
 
     // Se define el método 'validateAppointmentForm()', que validará cualquier formulario de tipo cita
-    public static function validateAppointmentForm(mixed $date, mixed $time, mixed $reason, mixed $idAppointment): array {
+    public static function validateAppointmentForm(mixed $date, mixed $time, mixed $reason, mixed $idUser, mixed $idAppointment): array {
 
         // Se declara la variable '$feedback', que recogerá textos y clases que devolverá a la función principal
         $feedback = [];
@@ -241,6 +241,8 @@ class FormValidator {
         $feedback['time'] = self::validateValue('time', $time, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una hora válida, en formato mm/hh, separada por dos puntos (:).");
 
         $feedback['reason'] = self::validateValue('reason', $reason, FORM_REASON_MIN_RANGE, FORM_REASON_MAX_RANGE, FORM_REASON_REGEXP, "El campo tiene caracteres no permitidos.");
+
+        $feedback['idUser'] = self::validateValue('idAppointment', $idUser, 0, 0, '', 'No se ha recibido un id válido.');
 
         $feedback['idAppointment'] = self::validateValue('idAppointment', $idAppointment, 0, 0, '', 'No se ha recibido un id válido.');
 

@@ -24,7 +24,7 @@ class AppointmentDAO {
     }
 
     // Se define el método 'searchByIdUser()', que listará todas las citas de un usuario a través de su id
-    public function searchByIdUser(int $id): ?array {
+    public function searchByIdUser(int $idUser): ?array {
 
         // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
@@ -33,11 +33,16 @@ class AppointmentDAO {
                 $sentence = $this->pdo->prepare(
                     'SELECT apt.id_cita, apt.fecha_cita, apt.motivo_cita
                     FROM citas apt
-                    WHERE apt.id_user = :id
-                    ORDER BY apt.fecha_cita DESC'
+                    WHERE apt.id_user = :idUser
+                    ORDER BY
+                        apt.fecha_cita < NOW(),
+                        CASE WHEN apt.fecha_cita >= NOW() THEN apt.fecha_cita END ASC,
+                        apt.fecha_cita DESC'
                 );
 
-                $sentence->execute([':id' => $id]);
+                $sentence->execute([
+                    ':idUser' => $idUser
+                ]);
             } catch (PDOException $e) {
                 return null;
             }
@@ -60,7 +65,7 @@ class AppointmentDAO {
     }
 
     // Se define el método 'searchByIdAppointment()', que obtendrá los datos de una cita a través de su id, si dicha cita corresponde al usuario que ha iniciado la sesión y la fecha y la hora aún no han pasado
-    public function searchByIdAppointment(int $idAppointment): ?Appointment {
+    public function searchByIdAppointment(int $idAppointment, int $idUser): ?Appointment {
 
         if ($this->pdo) {
 
@@ -74,7 +79,7 @@ class AppointmentDAO {
                 );
 
                 $sentence->execute([
-                    ':idUser' => $_SESSION['user_id'],
+                    ':idUser' => $idUser,
                     ':idAppointment' => $idAppointment
                 ]);
 
@@ -95,7 +100,7 @@ class AppointmentDAO {
     }
 
     // Se define el método 'searchByDateTime()', que obtendrá los datos de una cita que coincida con la fecha y hora pasadas en el parámetro, entre las citas correspondientes al usuario que ha iniciado la sesión
-    public function searchByDateTime(string $dateTime): ?Appointment {
+    public function searchByDateTime(string $dateTime, int $idUser): ?Appointment {
 
         if ($this->pdo) {
 
@@ -109,7 +114,7 @@ class AppointmentDAO {
                 );
 
                 $sentence->execute([
-                    ':idUser' => $_SESSION['user_id'],
+                    ':idUser' => $idUser,
                     ':dateTimeApt' => $dateTime
                 ]);
 
@@ -130,7 +135,7 @@ class AppointmentDAO {
     }
 
     // Se define el método 'registerAppointment()', que permite registrar una cita
-    public function registerAppointment(Appointment $appointment): ?bool {
+    public function registerAppointment(Appointment $appointment, int $idUser): ?bool {
 
         if ($this->pdo) {
 
@@ -145,7 +150,7 @@ class AppointmentDAO {
                 );
 
                 $sentence->execute([
-                    ':idUser' => $_SESSION['user_id'],
+                    ':idUser' => $idUser,
                     ':dateTimeApt' => $appointment->getDate() . ' ' . $appointment->getTime(),
                     ':reason' => $appointment->getReason()
                 ]);
@@ -202,7 +207,6 @@ class AppointmentDAO {
 
             try {
 
-                // Se modifican los datos de la cita en la tabla 'citas' a partir del id de la cita
                 $sentence = $this->pdo->prepare(
                     'DELETE FROM citas
                     WHERE id_cita = :idCita'

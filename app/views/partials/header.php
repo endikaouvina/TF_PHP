@@ -29,6 +29,9 @@ declare(strict_types=1);
                     <a href="<?= BASE_PATH ?>usuarios-administracion.php" class="nav-link <?= $userAdminActive ?? 'fg-white' ?>">
                         <i class="fa-solid fa-users"></i> Usuarios (admin)
                     </a>
+                    <a href="<?= BASE_PATH ?>citaciones-administracion.php" class="nav-link <?= $aptAdminActive ?? 'fg-white' ?>">
+                        <i class="fa-solid fa-calendar-days"></i> Citaciones (admin)
+                    </a>
                 <?php endif; ?>
                 <?php if (Auth::isUser()): ?>
                     <a href="<?= BASE_PATH ?>citaciones.php" class="nav-link <?= $appointmentsActive ?? 'fg-white' ?>">
