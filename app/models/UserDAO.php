@@ -35,9 +35,48 @@ class UserDAO {
         );
     }
 
+    // Se define el método 'list()', que retornará el listado de todos los usuarios de la BBDD
+    public function list(): ?array {
+
+        // Si la conexión PDO es correcta, se realiza la consulta
+        if ($this->pdo) {
+
+            $result = null;
+
+            try {
+                $result = $this->pdo->query(
+                    'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
+                    FROM users_data user
+                    INNER JOIN users_login loginUser
+                        ON user.id_user = loginUser.id_user'
+                );
+            } catch (PDOException $e) {
+                return null;
+            }
+
+            // Si la consulta es correcta, se devuelve un array con los usuarios
+            if ($result) {
+                $users = [];
+
+                // Se convierte cada fila en un objeto de la entidad 'User'
+                foreach ($result as $row) {
+                    $users[] = $this->UserConstruct($row);
+                }
+
+                return $users;
+            }
+
+        }
+
+        // Si la conexión PDO es incorrecta o falla la consulta a la BBDD, se retorna null
+        return null;
+
+    }
+
     // Se define el método 'searchById()', que retornará el usuario asociado al id si existe, o null si no existe o ha habido algún error
     public function searchById(int $id): ?User {
 
+        // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
 
             $row = null;
@@ -58,11 +97,9 @@ class UserDAO {
                 return null;
             }
 
-            if ($row === false) {
-                return null;
+            if ($row !== null && $row !== false) {
+                return $this->UserConstruct($row);
             }
-
-            return $this->UserConstruct($row);
 
         }
 
@@ -71,8 +108,9 @@ class UserDAO {
     }
 
     // Se define el método 'searchByEmail()', que retornará el usuario asociado al email si existe, o null si no existe o ha habido algún error
-    public function searchByEmail(string $email): ?User {
+    public function searchByEmail(string $email, int $idUser): ?User {
 
+        // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
 
             $row = null;
@@ -83,21 +121,22 @@ class UserDAO {
                     FROM users_data user
                     INNER JOIN users_login loginUser
                         ON user.id_user = loginUser.id_user
-                    WHERE user.email = :email'
+                    WHERE user.email = :email AND user.id_user <> :idUser'
                 );
 
-                $sentence->execute([':email' => $email]);
+                $sentence->execute([
+                    ':email' => $email,
+                    ':idUser' => $idUser
+                ]);
 
                 $row = $sentence->fetch();
             } catch (PDOException $e) {
                 return null;
             }
 
-            if ($row === false) {
-                return null;
+            if ($row !== null && $row !== false) {
+                return $this->UserConstruct($row);
             }
-
-            return $this->UserConstruct($row);
 
         }
 
@@ -106,11 +145,12 @@ class UserDAO {
     }
 
     // Se define el método 'searchByUserName()', que devolverá el usuario asociado al nombre de usuario si existe, o null si no existe o ha habido algún error
-    public function searchByUserName(string $userName): ?User {
+    public function searchByUserName(string $userName, int $idUser): ?User {
 
+        // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
 
-            $sentence = null;
+            $row = null;
 
             try {
                 $sentence = $this->pdo->prepare(
@@ -118,21 +158,19 @@ class UserDAO {
                     FROM users_data user
                     INNER JOIN users_login loginUser
                         ON user.id_user = loginUser.id_user
-                    WHERE loginUser.usuario = :userName'
+                    WHERE loginUser.usuario = :userName AND loginUser.id_user <> :idUser'
                 );
+                $sentence->execute([
+                    ':userName' => $userName,
+                    ':idUser' => $idUser
+                ]);
+
+                $row = $sentence->fetch();
             } catch (PDOException $e) {
                 return null;
             }
 
-            if ($sentence) {
-                $sentence->execute([':userName' => $userName]);
-
-                $row = $sentence->fetch();
-
-                if ($row === false) {
-                    return null;
-                }
-
+            if ($row !== null && $row !== false) {
                 return $this->UserConstruct($row);
             }
 
@@ -146,6 +184,7 @@ class UserDAO {
     // Se define el método 'registerUser()', que permite registrarse a un usuario
     public function registerUser(User $user): ?bool {
 
+        // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
 
             // Se realiza mediante una transacción, que permite deshacer los cambios si falla alguno de los pasos
@@ -218,6 +257,7 @@ class UserDAO {
     // Se define el método 'modifyUser()', que permite modificar un usuario de la BBDD
     public function modifyUser(User $user): ?bool {
 
+        // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
 
             // Se realiza mediante una transacción, que permite deshacer los cambios si falla alguno de los pasos
@@ -278,6 +318,56 @@ class UserDAO {
 
                 return null;
 
+            }
+
+        }
+
+        return null;
+
+    }
+
+    // Se define el método 'deleteUser()', que permite eliminar un usuario de la BBDD a partir de su id
+    public function deleteUser(User $user): ?bool {
+
+        if ($this->pdo) {
+
+            // Se realiza mediante una transacción, que permite deshacer los cambios si falla alguno de los pasos
+            try {
+
+                $this->pdo->beginTransaction();
+
+                // Se eliminan los datos del usuario en la tabla 'users_login'
+                $sentence1 = $this->pdo->prepare(
+                    'DELETE FROM users_login
+                    WHERE id_user = :idUser'
+                );
+
+                $sentence1->execute([
+                    ':idUser' => $user->getId()
+                ]);
+
+                // Se eliminan los datos del usuario en la tabla 'users_data'
+                $sentence2 = $this->pdo->prepare(
+                    'DELETE FROM users_data
+                    WHERE id_user = :idUser'
+                );
+
+                $sentence2->execute([
+                    ':idUser' => $user->getId()
+                ]);
+
+                // Si se han completado todos los pasos correctamente, se confirman los cambios y se retorna true
+                $this->pdo->commit();
+                return true;
+
+            } catch (PDOException $e) {
+
+                // Si ha fallado algún paso, se deshacen los cambios y se retorna null
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->rollBack();
+                }
+
+                return null;
             }
 
         }

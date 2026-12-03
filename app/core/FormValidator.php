@@ -7,7 +7,7 @@ declare(strict_types=1);
 class FormValidator {
 
     // Se define el método 'validateValue()', que validará el dato pasado por parámetro; y retornará un array con el resultado de la validación, el dato validado o en formato string, clases CSS para la vista del formulario y un mensaje personalizado del error o validación
-    private static function validateValue(string $inputName, mixed $inputValue, int $minRange, int $maxRange, string $regExp, string $regExMessage): ?array {
+    private static function validateValue(string $inputName, mixed $inputValue, int $minRange, int $maxRange, string $regExp, string $regExMessage, string $formType = ''): ?array {
 
         // Se comprueba que el dato sea un string
         if (!is_string($inputValue)) {
@@ -54,7 +54,7 @@ class FormValidator {
 
         // Se comprueba que el dato no esté vacío y se retorna null si el campo está vacío y es 'Dirección' (ya que no es obligatorio rellenarlo) o el array correspondiente si es otro campo
         if ($inputValue === '') {
-            if ($inputName === 'address') {
+            if ($inputName === 'address' || ($formType === 'adminModify' && in_array($inputName, ['pass1', 'pass2'], true))) {
                 return null;
             } else {
                 return [
@@ -146,10 +146,10 @@ class FormValidator {
             return [
                 'validated' => true,
                 'inputName' => $inputName,
-                'inputClass' => 'is-valid',
+                'inputClass' => 'is-invalid',
                 'inputValue' => '',
-                'feedbackClass' => 'valid-feedback',
-                'feedbackMessage' => 'El campo tiene un formato correcto. Por seguridad, si ha habido algún error, debes escribir de nuevo la contraseña.'
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'El campo tiene un formato correcto, pero, por seguridad, si ha habido algún error, debes escribir de nuevo la contraseña.'
             ];
         } else {
             return [
@@ -165,7 +165,7 @@ class FormValidator {
     }
 
     // Se define el método 'validateForm()', que validará cualquier formulario de tipo usuario
-    public static function validateForm(string $formType, mixed $userName, mixed $pass1, mixed $pass2 = '', mixed $name = '', mixed $surname = '', mixed $email = '', mixed $tel = '', mixed $birth = '', mixed $address = '', mixed $sex = '', mixed $rol = ''): array {
+    public static function validateForm(string $formType, mixed $userName, mixed $pass1, mixed $pass2 = '', mixed $name = '', mixed $surname = '', mixed $email = '', mixed $tel = '', mixed $birth = '', mixed $address = '', mixed $sex = '', mixed $rol = '', mixed $idUser = ''): array {
 
         // Se declara la variable '$feedback', que recogerá textos y clases que devolverá a la función principal
         $feedback = [];
@@ -187,11 +187,13 @@ class FormValidator {
 
         $feedback['userName'] = self::validateValue('userName', $userName, FORM_USERNAME_MIN_RANGE, FORM_USERNAME_MAX_RANGE, FORM_USERNAME_REGEXP, 'El campo tiene un formato incorrecto. Se admiten letras minúsculas del alfabeto inglés, cifras y el símbolo _. Debe empezar por una letra y terminar por una letra o cifra. No puede haber dos símbolos _ seguidos.');
 
-        $feedback['pass1'] = self::validateValue('pass1', $pass1, FORM_PASS_MIN_RANGE, FORM_PASS_MAX_RANGE, FORM_PASS_REGEXP, 'El campo tiene un formato incorrecto. Se admiten letras, cifras, espacios y los siguientes caracteres: ¡ ! ¿ ? ( ) { } [ ] / \ < > , ; . : - _ | \' " ´ ` ¨ ^ @ # $ % & = * + · ~ ¬ €. Debe haber, al menos, una letra mayúscula, una letra minúscula, una cifra y un símbolo.');
+        $feedback['pass1'] = self::validateValue('pass1', $pass1, FORM_PASS_MIN_RANGE, FORM_PASS_MAX_RANGE, FORM_PASS_REGEXP, 'El campo tiene un formato incorrecto. Se admiten letras, cifras, espacios y los siguientes caracteres: ¡ ! ¿ ? ( ) { } [ ] / \ < > , ; . : - _ | \' " ´ ` ¨ ^ @ # $ % & = * + · ~ ¬ €. Debe haber, al menos, una letra mayúscula, una letra minúscula, una cifra y un símbolo.', $formType);
 
-        $feedback['pass2'] = self::validateValue('pass2', $pass2, FORM_PASS_MIN_RANGE, FORM_PASS_MAX_RANGE, FORM_PASS_REGEXP, 'El campo tiene un formato incorrecto. Se admiten letras, cifras, espacios y los siguientes caracteres: ¡ ! ¿ ? ( ) { } [ ] / \ < > , ; . : - _ | \' " ´ ` ¨ ^ @ # $ % & = * + · ~ ¬ €. Debe haber, al menos, una letra mayúscula, una letra minúscula, una cifra y un símbolo.');
+        $feedback['pass2'] = self::validateValue('pass2', $pass2, FORM_PASS_MIN_RANGE, FORM_PASS_MAX_RANGE, FORM_PASS_REGEXP, 'El campo tiene un formato incorrecto. Se admiten letras, cifras, espacios y los siguientes caracteres: ¡ ! ¿ ? ( ) { } [ ] / \ < > , ; . : - _ | \' " ´ ` ¨ ^ @ # $ % & = * + · ~ ¬ €. Debe haber, al menos, una letra mayúscula, una letra minúscula, una cifra y un símbolo.', $formType);
 
         $feedback['rol'] = self::validateValue('rol', $rol, 0, 0, '', "El campo tiene un formato incorrecto. Se admiten los valores 'Admin' y 'User'.");
+
+        $feedback['idUser'] = self::validateValue('idAppointment', $idUser, 0, 0, '', 'No se ha recibido un id válido.');
 
         // Si no es el formulario de login y se han pasado contraseñas, tienen un formato válido y no coinciden, se cambian las clases correspondientes y el texto que se muestra en pantalla
         if ($formType !== 'login' && $feedback['pass1']['validated'] && $feedback['pass2']['validated'] && $pass1 !== $pass2) {
@@ -205,21 +207,23 @@ class FormValidator {
             $feedback['pass2']['feedbackMessage'] = 'El campo tiene un formato correcto, pero no coinciden las contraseñas.';
         }
 
-        // Se guarda en la variable $feedback si existe o no algún usuario con el email o el nombre de usuario introducidos; éste último, solo si es el formulario de registro
+        // Se guarda en la variable $feedback si existe o no algún usuario con el email o el nombre de usuario introducidos; éste último, si no es el formulario de login
         $userDao = new UserDAO();
 
-        if ($userDao->searchByEmail($feedback['email']['inputValue'])) {
-            $feedback['email']['validated'] = false;
-            $feedback['email']['inputClass'] = 'is-invalid';
-            $feedback['email']['feedbackClass'] = 'invalid-feedback';
-            $feedback['email']['feedbackMessage'] = 'El campo tiene un formato correcto, pero ya hay un usuario con el email introducido.';
-        }
+        if ($feedback['idUser']['validated']) {
+            if ($userDao->searchByEmail($feedback['email']['inputValue'], $feedback['idUser']['inputValue'])) {
+                $feedback['email']['validated'] = false;
+                $feedback['email']['inputClass'] = 'is-invalid';
+                $feedback['email']['feedbackClass'] = 'invalid-feedback';
+                $feedback['email']['feedbackMessage'] = 'El campo tiene un formato correcto, pero ya hay un usuario con el email introducido.';
+            }
 
-        if ($formType === 'register' && $userDao->searchByUserName($feedback['userName']['inputValue'])) {
-            $feedback['userName']['validated'] = false;
-            $feedback['userName']['inputClass'] = 'is-invalid';
-            $feedback['userName']['feedbackClass'] = 'invalid-feedback';
-            $feedback['userName']['feedbackMessage'] = 'El campo tiene un formato correcto, pero ya hay un usuario con el nombre de usuario introducido.';
+            if ($formType !== 'login' && $userDao->searchByUserName($feedback['userName']['inputValue'], $feedback['idUser']['inputValue'])) {
+                $feedback['userName']['validated'] = false;
+                $feedback['userName']['inputClass'] = 'is-invalid';
+                $feedback['userName']['feedbackClass'] = 'invalid-feedback';
+                $feedback['userName']['feedbackMessage'] = 'El campo tiene un formato correcto, pero ya hay un usuario con el nombre de usuario introducido.';
+            }
         }
 
         return $feedback;

@@ -1,0 +1,23 @@
+<?php
+
+// Se desactiva la conversión automática de tipos de variables
+declare(strict_types=1);
+
+// Se prepara el entorno del proyecto
+require_once dirname(__DIR__) . '/config/config.php';
+require_once dirname(__DIR__) . '/config/debug.php';
+
+// Se incluye el controlador de la página de usuarios
+require_once dirname(__DIR__) . '/app/controllers/UserController.php';
+
+// Se pone en marcha el controlador y se solicita la página de usuarios
+$controller = new UserController();
+
+// Si se ha enviado un formulario (POST) o se ha solicitado eliminar un usuario (GET), se procesa; sino, se muestran los datos
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller->processForm();
+} elseif ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['eliminarUsuario'])) {
+    $controller->deleteUser();
+} else {
+    $controller->showUsers();
+}
