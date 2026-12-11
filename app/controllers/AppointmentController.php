@@ -26,7 +26,7 @@ class AppointmentController {
         $idUser = null;
 
         if (Auth::isAdmin() && isset($_GET['usuario']) && is_string($_GET['usuario']) && mb_check_encoding($_GET['usuario'], SITE_CODIFICATION)) {
-            $idUser = filter_var($_GET['usuario'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $idUser = filter_var($_GET['usuario'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
         }
 
         if (Auth::isUser()) {
@@ -46,7 +46,7 @@ class AppointmentController {
         $appointmentData = null;
 
         if (is_string($idAppointment) && mb_check_encoding($idAppointment, SITE_CODIFICATION)) {
-            $idAppointment = filter_var($idAppointment, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $idAppointment = filter_var($idAppointment, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
         }
 
         if ($idAppointment) {
@@ -208,14 +208,14 @@ class AppointmentController {
         }
 
         if (is_string($idUser) && mb_check_encoding($idUser, SITE_CODIFICATION)) {
-            $idUser = filter_var($idUser, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $idUser = filter_var($idUser, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
         }
 
         // Se recoge el id de la cita y se valida
         $idAppointment = $_GET['eliminarCita'] ?? '';
 
         if (is_string($idAppointment) && mb_check_encoding($idAppointment, SITE_CODIFICATION)) {
-            $idAppointment = filter_var($idAppointment, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $idAppointment = filter_var($idAppointment, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
         }
 
         if ($idAppointment) {

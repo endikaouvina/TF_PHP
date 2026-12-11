@@ -15,7 +15,7 @@ require __DIR__ . '/partials/header.php';
 <!-- LISTADO DE NOTICIAS -->
 <div class="container">
 <h2 class="text-center">NOTICIAS</h2>
-<?php if (isset($news) && count($news) > 0): ?>
+<?php if ($news !== null && count($news) > 0): ?>
     <?php foreach ($news as $key => $newsData): ?>
         <div class="card card-row d-none md:d-flex w-100 mt-9">
             <?php if ($key % 2 === 0): ?>

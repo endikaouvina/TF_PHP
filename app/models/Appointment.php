@@ -45,6 +45,7 @@ class Appointment {
         return $this->reason;
     }
 
+    // SETTERS: Métodos para modificar el valor de las propiedades
     public function setDate(string $dateTime): void {
         $this->dateTime = $dateTime;
     }

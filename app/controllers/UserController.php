@@ -26,7 +26,7 @@ class UserController {
         $userData = null;
 
         if (is_string($idUser) && mb_check_encoding($idUser, SITE_CODIFICATION)) {
-            $idUser = filter_var($idUser, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $idUser = filter_var($idUser, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
             if ($idUser) {
                 $userData = $userDAO->searchById($idUser);
             }
@@ -126,11 +126,8 @@ class UserController {
                 $user = new User(null, $feedback['name']['inputValue'], $feedback['surname']['inputValue'], $feedback['email']['inputValue'], $feedback['tel']['inputValue'], $feedback['birth']['inputValue'], $feedback['address']['inputValue'] ?? null, $feedback['sex']['inputValue'], $feedback['userName']['inputValue'], $passHash, $rol);
 
                 // Si se registra el usuario correctamente, se guarda el mensaje de confirmación en la variable de sesión y se redirige a la misma página, sin parámetros; de lo contrario, se guarda el contenido de la variable '$feedback'
-                $userDAO = new UserDAO();
-
                 if ($userDAO->registerUser($user)) {
                     $_SESSION['feedback']['userMessage'] = [
-                        'registered' => true,
                         'alertClass' => 'theme-success',
                         'message' => 'El usuario ha sido registrado correctamente.'
                     ];
@@ -140,9 +137,8 @@ class UserController {
 
                 $_SESSION['feedback'] = $feedback;
                 $_SESSION['feedback']['userMessage'] = [
-                    'registered' => false,
                     'alertClass' => 'theme-danger',
-                    'message' => 'Ha habido un error al registrar al usuario. Por favor, inténtalo de nuevo más tarde.'
+                    'message' => 'Ha habido un error al registrar el usuario. Por favor, inténtalo de nuevo más tarde.'
                 ];
 
             }
@@ -165,7 +161,7 @@ class UserController {
         $idUser = $_GET['eliminarUsuario'] ?? '';
 
         if (is_string($idUser) && mb_check_encoding($idUser, SITE_CODIFICATION)) {
-            $idUser = filter_var($idUser, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $idUser = filter_var($idUser, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
         }
 
         if ($idUser) {
@@ -184,7 +180,6 @@ class UserController {
                         'message' => 'El usuario ha sido eliminado correctamente.'
                     ];
 
-                    // Se redirige de nuevo a la página de administración de usuarios, sin parámetros
                     header('Location: ' . BASE_PATH . 'usuarios-administracion.php');
                     exit();
                 }

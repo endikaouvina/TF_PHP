@@ -29,7 +29,7 @@ define('FORM_SURNAME_MIN_RANGE', 2);
 define('FORM_SURNAME_MAX_RANGE', 100);
 define('FORM_SURNAME_REGEXP', '/\A(?=.{' . FORM_SURNAME_MIN_RANGE . ',' . FORM_SURNAME_MAX_RANGE . '}\z)\p{L}[\p{L}\p{M}]*(?:[ \'’-]\p{L}[\p{L}\p{M}]*)*\z/u');
 define('FORM_EMAIL_MIN_RANGE', 5);
-define('FORM_EMAIL_MAX_RANGE', 254);
+define('FORM_EMAIL_MAX_RANGE', 320);
 define('FORM_TEL_MIN_RANGE', 3);
 define('FORM_TEL_MAX_RANGE', 30);
 define('FORM_TEL_REGEXP', '/\A(?:(?:\+34|0034)?[6-9][0-9]{8}|(?:\+|00)(?!34)[1-9][0-9]{6,14})\z/');

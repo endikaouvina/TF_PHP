@@ -99,7 +99,7 @@ require __DIR__ . '/partials/header.php';
                 </tr>
             </thead>
             <tbody>
-                <?php if (isset($news) && count($news) > 0): ?>
+                <?php if ($news !== null && count($news) > 0): ?>
                     <?php foreach ($news as $new): ?>
                         <tr>
                             <td class="text-center align-middle"><img src="<?= BASE_PATH . 'assets/img/news/' . htmlspecialchars($new->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" loading="lazy" alt=""></td>
