@@ -14,6 +14,8 @@ define('SITE_TITLE', 'AL DÍA CON LAS NOTICIAS');
 define('SITE_LANGUAGE', 'es');
 define('SITE_CODIFICATION', 'UTF-8');
 define('BASE_PATH', str_replace(realpath($_SERVER['DOCUMENT_ROOT']), '', dirname(__DIR__)) . '/');
+define('SITE_UPLOAD_IMG_NEWS', dirname(__DIR__) . '/public/assets/img/news');
+define('MKDIR_PERMISSIONS', PROJECT_ENVIRONMENT === 'development' ? 0775 : 0755);
 
 // Se definen los ajustes del entorno
 date_default_timezone_set('Europe/Madrid');
@@ -47,6 +49,15 @@ define('FORM_TIME_INTERVAL', 15);
 define('FORM_REASON_MIN_RANGE', 1);
 define('FORM_REASON_MAX_RANGE', 1000);
 define('FORM_REASON_REGEXP', '/\A(?=.*\p{L}).{' . FORM_REASON_MIN_RANGE . ',' . FORM_REASON_MAX_RANGE . '}\z/su');
+define('FORM_NEWS_TITLE_MIN_RANGE', 3);
+define('FORM_NEWS_TITLE_MAX_RANGE', 255);
+define('FORM_NEWS_TITLE_REGEXP', '/^[\p{L}\p{N}\p{Ps}\p{Pi}\p{Sm}¡¿"\'][\p{L}\p{N}\p{P}\p{Sm} €$°]{' . (FORM_NEWS_TITLE_MIN_RANGE - 1) . ',' . (FORM_NEWS_TITLE_MAX_RANGE - 1) . '}$/u');
+define('FORM_NEWS_TEXT_MIN_RANGE', 20);
+define('FORM_NEWS_TEXT_MAX_RANGE', 20000);
+define('FORM_NEWS_TEXT_REGEXP', '/^[\p{L}\p{N}\p{P}\p{Sm}\s€$°]{' . FORM_NEWS_TEXT_MIN_RANGE . ',' . FORM_NEWS_TEXT_MAX_RANGE . '}$/u');
+define('FORM_IMG_ALLOWED_TYPES', ['image/jpeg' => '.jpg', 'image/png' => '.png', 'image/webp' => '.webp']);
+define('FORM_IMG_MAX_SIZE', 2 * 1024 * 1024); // 2 MB
+define('FORM_IMG_ALLOWED_DIMENSIONS', ['min_range' => 300, 'max_range' => 1920]);
 
 // Se protege la cookie de sesión
 ini_set('session.use_strict_mode', '1');

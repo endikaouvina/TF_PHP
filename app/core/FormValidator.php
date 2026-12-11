@@ -6,6 +6,32 @@ declare(strict_types=1);
 // Se define la clase 'FormValidator', que se encargará de validar todos los inputs recibidos a través de los formularios
 class FormValidator {
 
+    // Se define el método 'numberFormatter()', que formateará el número que se mostrará como rango en los mensajes de validación
+    private static function numberFormatter(int|float $number, int $maxDecimals = 3): string {
+        $format = number_format($number, $maxDecimals, ',', '.');
+
+        // Se eliminan los 0 del final y, si no quedan decimales, también la coma
+        if (str_contains($format, ',')) {
+            $format = rtrim(rtrim($format, '0'), ',');
+        }
+
+        return $format;
+    }
+
+    // Se define el método 'sizeFormatter()', que formateará el tamaño de imagen permitido
+    private static function sizeFormatter(int $number): string {
+
+        $units = ['B', 'KB', 'MB'];
+        $i = 0;
+
+        while ($number >= 1024 && $i < count($units) - 1) {
+            $number /= 1024;
+            $i++;
+        }
+
+        return self::numberFormatter($number) . ' ' . $units[$i];
+    }
+
     // Se define el método 'validateValue()', que validará el dato pasado por parámetro; y retornará un array con el resultado de la validación, el dato validado o en formato string, clases CSS para la vista del formulario y un mensaje personalizado del error o validación
     private static function validateValue(string $inputName, mixed $inputValue, int $minRange, int $maxRange, string $regExp, string $regExMessage, string $formType = ''): ?array {
 
@@ -36,7 +62,7 @@ class FormValidator {
         // Se sanea el dato
         if ($inputName === 'tel') {
             $inputValue = trim(preg_replace('/[\s.\-()]/', '', $inputValue));
-        } elseif ($inputName === 'reason') {
+        } elseif (in_array($inputName, ['reason', 'text'], true)) {
             $inputValue = str_replace(["\r\n", "\r"], "\n", $inputValue);
             $inputValue = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $inputValue);
             $inputValue = preg_replace('/\h+/u', ' ', $inputValue);
@@ -49,10 +75,10 @@ class FormValidator {
 
         // Se convierte a minúsculas el campo 'Rol'
         if ($inputName === 'rol') {
-            $inputValue = strtolower($inputValue);
+            $inputValue = mb_strtolower($inputValue, SITE_CODIFICATION);
         }
 
-        // Se comprueba que el dato no esté vacío y se retorna null si el campo está vacío y es 'Dirección' (ya que no es obligatorio rellenarlo) o el array correspondiente si es otro campo
+        // Se comprueba que el dato no esté vacío y se retorna null si el campo está vacío y es la dirección o, en caso de un administrador, las contraseñas de otro usuario (ya que la dirección no es obligatoria rellenarla y las contraseñas no debería ser obligatorio modificarlas otra persona), o retorna el array correspondiente si es otro campo
         if ($inputValue === '') {
             if ($inputName === 'address' || ($formType === 'adminModify' && in_array($inputName, ['pass1', 'pass2'], true))) {
                 return null;
@@ -69,7 +95,7 @@ class FormValidator {
         }
 
         // Si el campo no es una fecha, sexo, rol, tiempo o id, se calcula la longitud de caracteres y se comprueba que sea una longitud permitida; en el caso de contraseñas, se calcula también la longitud de bytes
-        if (!in_array($inputName, ['birth', 'sex', 'rol', 'date', 'time', 'idAppointment'], true)) {
+        if (!in_array($inputName, ['birth', 'sex', 'rol', 'date', 'time', 'idAppointment', 'idNews'], true)) {
             $length = mb_strlen($inputValue, SITE_CODIFICATION);
 
             if (($inputName === 'pass1' || $inputName === 'pass2') && ($length < $minRange || $length > $maxRange || strlen($inputValue) > 72)) {
@@ -79,7 +105,7 @@ class FormValidator {
                     'inputClass' => 'is-invalid',
                     'inputValue' => $inputValue,
                     'feedbackClass' => 'invalid-feedback',
-                    'feedbackMessage' => 'El campo tiene que tener entre ' . $minRange . ' y ' . $maxRange . ' caracteres, y un máximo de 72 bytes. Ten en cuenta que las letras con tildes, la ñ y la ç, en minúsculas o en mayúsculas, y los símbolos ¡ ¿ ´ "· ¬ cuentan como 2 bytes. Y el € y letras de algunos alfabetos, como el chino o el japonés, cuentan como 3 bytes.'
+                    'feedbackMessage' => 'El campo tiene que tener entre ' . self::numberFormatter($minRange) . ' y ' . self::numberFormatter($maxRange) . ' caracteres, y un máximo de 72 bytes. Ten en cuenta que las letras con tildes, la ñ y la ç, en minúsculas o en mayúsculas, y los símbolos ¡ ¿ ´ "· ¬ cuentan como 2 bytes. Y el € y letras de algunos alfabetos, como el chino o el japonés, cuentan como 3 bytes.'
                 ];
             } elseif ($length < $minRange || $length > $maxRange) {
                 return [
@@ -88,7 +114,7 @@ class FormValidator {
                     'inputClass' => 'is-invalid',
                     'inputValue' => $inputValue,
                     'feedbackClass' => 'invalid-feedback',
-                    'feedbackMessage' => 'El campo tiene que tener entre ' . $minRange . ' y ' . $maxRange . ' caracteres.'
+                    'feedbackMessage' => 'El campo tiene que tener entre ' . self::numberFormatter($minRange) . ' y ' . self::numberFormatter($maxRange) . ' caracteres.'
                 ];
             }
         }
@@ -100,8 +126,9 @@ class FormValidator {
             $valueValidated = filter_var($inputValue, FILTER_VALIDATE_EMAIL);
         } elseif ($inputName === 'birth' || $inputName === 'date') {
             $date = explode('/', str_replace(['-', '.'], '/', $inputValue));
+            $dateTime = DateTime::createFromFormat('!Y/m/d', $date[2] . '/' . $date[1] . '/' . $date[0]);
 
-            if (count($date) === 3 && checkdate((int) $date[1], (int) $date[0], (int) $date[2])) {
+            if (count($date) === 3 && $dateTime !== false && $dateTime->format('d/m/Y') === $inputValue) {
                 if ((int) $date[0] < 10) {
                     $date[0] = '0' . $date[0];
                 }
@@ -119,18 +146,18 @@ class FormValidator {
                 $valueValidated = $inputValue;
             }
         } elseif ($inputName === 'time') {
-            $time = DateTime::createFromFormat('!' . 'H:i', $inputValue);
+            $time = DateTime::createFromFormat('!H:i', $inputValue);
 
             if ($time !== false && $time->format('H:i') === $inputValue) {
                 $valueValidated = $inputValue;
             }
-        } elseif ($inputName === 'idAppointment') {
-            $valueValidated = filter_var($inputValue, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        } elseif (in_array($inputName, ['idAppointment', 'idNews'], true)) {
+            $valueValidated = filter_var($inputValue, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
         } else {
             $valueValidated = filter_var($inputValue, FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => $regExp]]);
         }
 
-        if (!$valueValidated) {
+        if ($valueValidated === false) {
             return [
                 'validated' => false,
                 'inputName' => $inputName,
@@ -149,7 +176,7 @@ class FormValidator {
                 'inputClass' => 'is-invalid',
                 'inputValue' => '',
                 'feedbackClass' => 'invalid-feedback',
-                'feedbackMessage' => 'El campo tiene un formato correcto, pero, por seguridad, si ha habido algún error, debes escribir de nuevo la contraseña.'
+                'feedbackMessage' => 'El campo tiene un formato correcto, pero, si ha habido algún error, por seguridad, debes escribir de nuevo la contraseña.'
             ];
         } else {
             return [
@@ -162,6 +189,99 @@ class FormValidator {
             ];
         }
 
+    }
+
+    // Se define el método 'validateImg()', que validará y gestionará la imagen pasada por parámetro; y retornará un array con el resultado de la validación, el dato validado o en formato string, clases CSS para la vista del formulario y un mensaje personalizado del error o validación
+    private static function validateImg(string $inputName, mixed $img): array {
+
+        // Se comprueba que se ha recibido la imagen con la estructura que genera PHP
+        if (!is_array($img) || !isset($img['error']) || !is_int($img['error'])) {
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'No se ha recibido la imagen correctamente.'
+            ];
+        }
+
+        // Se comprueba que la imagen se haya subido correctamente
+        if ($img['error'] !== UPLOAD_ERR_OK) {
+            $error = match($img['error']) {
+                UPLOAD_ERR_INI_SIZE => 'El tamaño de la imagen no debe superar los ' . self::sizeFormatter(FORM_IMG_MAX_SIZE) . '.',
+                UPLOAD_ERR_FORM_SIZE => 'El tamaño de la imagen no debe superar los ' . self::sizeFormatter(FORM_IMG_MAX_SIZE) . '.',
+                UPLOAD_ERR_PARTIAL => 'El archivo se ha recibido de forma incompleta.',
+                UPLOAD_ERR_NO_FILE => 'No se ha seleccionado ningún archivo.',
+                default => 'Se ha producido un error inesperado durante la subida.'
+            };
+
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => $error
+            ];
+        }
+
+        // Se comprueba que el tamaño no supere el límite permitido
+        if ($img['size'] > FORM_IMG_MAX_SIZE) {
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'El tamaño de la imagen no debe superar los ' . self::sizeFormatter(FORM_IMG_MAX_SIZE) . '.'
+            ];
+        }
+
+        // Se comprueba que el archivo sea realmente una imagen
+        $imgData = getimagesize($img['tmp_name']);
+
+        if ($imgData === false) {
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'El archivo enviado no es una imagen válida.'
+            ];
+        }
+
+        // Se comprueba que el tipo de la imagen esté permitido
+        if (!array_key_exists($imgData['mime'], FORM_IMG_ALLOWED_TYPES)) {
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'Solo se permiten imágenes en los siguientes formatos: JPEG, PNG o WEBP.'
+            ];
+        }
+
+        // Se comprueba que las dimensiones se encuentren dentro del rango permitido
+        $imgWidth = $imgData[0];
+        $imgHeight = $imgData[1];
+
+        if ($imgWidth < FORM_IMG_ALLOWED_DIMENSIONS['min_range'] || $imgWidth > FORM_IMG_ALLOWED_DIMENSIONS['max_range'] || $imgHeight < FORM_IMG_ALLOWED_DIMENSIONS['min_range'] || $imgHeight > FORM_IMG_ALLOWED_DIMENSIONS['max_range']) {
+            return [
+                'validated' => false,
+                'inputName' => $inputName,
+                'inputClass' => 'is-invalid',
+                'feedbackClass' => 'invalid-feedback',
+                'feedbackMessage' => 'La imagen debe tener una dimensión entre ' . self::numberFormatter(FORM_IMG_ALLOWED_DIMENSIONS['min_range'], 0) . ' y ' . self::numberFormatter(FORM_IMG_ALLOWED_DIMENSIONS['max_range'], 0) . ' píxeles, tanto de ancho como de alto.'
+            ];
+        }
+
+        // Si se ha validado la imagen, se retorna el array de confirmación
+        return [
+            'validated' => true,
+            'inputName' => $inputName,
+            'inputClass' => 'is-valid',
+            'feedbackClass' => 'valid-feedback',
+            'feedbackMessage' => 'La imagen es correcta, pero, si ha habido algún error, debes seleccionar de nuevo la imagen.',
+            'mime' => $imgData['mime']
+        ];
     }
 
     // Se define el método 'validateForm()', que validará cualquier formulario de tipo usuario
@@ -280,6 +400,24 @@ class FormValidator {
             $feedback['time']['feedbackClass'] = 'invalid-feedback';
             $feedback['time']['feedbackMessage'] = 'El campo tiene un formato correcto, pero la fecha y hora seleccionadas ya han pasado. Tiene que ser una fecha y hora en futuro.';
         }
+
+        return $feedback;
+    }
+
+    // Se define el método 'validateNewsForm()', que validará cualquier formulario de tipo noticia
+    public static function validateNewsForm(mixed $img, mixed $title, mixed $text, mixed $idNews): array {
+
+        // Se declara la variable '$feedback', que recogerá textos y clases que devolverá a la función principal
+        $feedback = [];
+
+        // Se valida cada dato del formulario y se añade su feedback a la variable '$feedback'
+        $feedback['img'] = self::validateImg('img', $img);
+
+        $feedback['title'] = self::validateValue('title', $title, FORM_NEWS_TITLE_MIN_RANGE, FORM_NEWS_TITLE_MAX_RANGE, FORM_NEWS_TITLE_REGEXP, 'El campo tiene un formato incorrecto. Debe empezar por una letra, un número, un símbolo matemático o uno de los siguientes signos: ( [ { « “ ‘ ¡ ¿ " \'. El resto del título puede llevar letras, números, espacios y los siguientes símbolos: . , ; : ¿ ? ¡ ! \' " ( ) « » % € < > = + -');
+
+        $feedback['text'] = self::validateValue('text', $text, FORM_NEWS_TEXT_MIN_RANGE, FORM_NEWS_TEXT_MAX_RANGE, FORM_NEWS_TEXT_REGEXP, 'El campo tiene un formato incorrecto. Se admiten letras, números, espacios, símbolos de puntuación y matemáticos y los siguientes símbolos: € $ °.');
+
+        $feedback['idNews'] = self::validateValue('idNews', $idNews, 0, 0, '', 'No se ha recibido un id válido.');
 
         return $feedback;
     }

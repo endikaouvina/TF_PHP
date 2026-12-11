@@ -22,18 +22,18 @@ require __DIR__ . '/partials/header.php';
     </div>
 <?php else: ?>
     <h2 class="text-center">NOTICIAS</h2>
-    <?php foreach ($news as $key => $new): ?>
+    <?php foreach ($news as $key => $newsData): ?>
         <div class="card card-row w-100 mt-9">
             <?php if ($key % 2 === 0): ?>
-                <img src="<?= BASE_PATH . 'public/assets/img/news/' . htmlspecialchars($new->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-start w-50">
+                <img src="<?= BASE_PATH . 'assets/img/news/' . htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-start w-50" <?= $key > 0 ? 'loading="lazy"' : '' ?> alt="">
             <?php endif; ?>
             <div class="card-body">
-                <h3 class="card-title h4"><?= htmlspecialchars($new->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></h3>
-                <p class="card-text"><?= nl2br(htmlspecialchars($new->getText(), ENT_QUOTES, SITE_CODIFICATION)) ?></p>
-                <p class="card-text"><small class="fg-2"><?= htmlspecialchars($new->getDateTime(), ENT_QUOTES, SITE_CODIFICATION) ?> - <?= htmlspecialchars($new->getUserName(), ENT_QUOTES, SITE_CODIFICATION) ?></small></p>
+                <h3 class="card-title h4"><?= htmlspecialchars($newsData->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></h3>
+                <p class="card-text"><?= nl2br(htmlspecialchars($newsData->getText(), ENT_QUOTES, SITE_CODIFICATION)) ?></p>
+                <p class="card-text"><small class="fg-2"><?= htmlspecialchars($newsData->getDateTime(), ENT_QUOTES, SITE_CODIFICATION) ?> - <?= htmlspecialchars($newsData->getUserName(), ENT_QUOTES, SITE_CODIFICATION) ?></small></p>
             </div>
             <?php if ($key % 2 !== 0): ?>
-                <img src="<?= BASE_PATH . 'public/assets/img/news/' . htmlspecialchars($new->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-end w-50">
+                <img src="<?= BASE_PATH . 'assets/img/news/' . htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-end w-50" loading="lazy" alt="">
             <?php endif; ?>
         </div>
     <?php endforeach; ?>

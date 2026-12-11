@@ -7,6 +7,8 @@ declare(strict_types=1);
 /** @var string $indexActive */
 /** @var string $newsActive */
 /** @var string $userAdminActive */
+/** @var string $aptAdminActive */
+/** @var string $newsAdminActive */
 /** @var string $appointmentsActive */
 /** @var string $profileActive */
 /** @var string $logoutActive */
@@ -31,6 +33,9 @@ declare(strict_types=1);
                     </a>
                     <a href="<?= BASE_PATH ?>citaciones-administracion.php" class="nav-link <?= $aptAdminActive ?? 'fg-white' ?>">
                         <i class="fa-solid fa-calendar-days"></i> Citaciones (admin)
+                    </a>
+                    <a href="<?= BASE_PATH ?>noticias-administracion.php" class="nav-link <?= $newsAdminActive ?? 'fg-white' ?>">
+                        <i class="fa-solid fa-newspaper"></i> Noticias (admin)
                     </a>
                 <?php endif; ?>
                 <?php if (Auth::isUser()): ?>

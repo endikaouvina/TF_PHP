@@ -10,11 +10,26 @@
     display: block;
 }
 div.form-floating:has(textarea) {
-    --bs-form-floating-height: 100px;
+    --bs-form-floating-height: 340px;
 }
 
 @media (width >= 1024px) {
     .d-flex > .alert {
         width: 50%;
     }
+}
+
+/* Estilos propios */
+
+.news-table img {
+    max-width: 150px;
+    max-height: 150px;
+}
+.news-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    min-width: 300px;
 }
