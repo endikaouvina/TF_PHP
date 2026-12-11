@@ -22,7 +22,7 @@ require __DIR__ . '/partials/header.php';
 <!-- PANTALLA 'CITACIONES' -->
 <div class="container">
     <?php if ((Auth::isAdmin() && isset($_GET['usuario'])) || Auth::isUser()): ?>
-        <h2 class="text-center">Citaciones <?= (Auth::isAdmin() && $userData !== null) ? 'de ' . $userData->getName() . ' ' . $userData->getSurname() : '' ?></h2>
+        <h2 class="text-center">CITACIONES <?= (Auth::isAdmin() && $userData !== null) ? 'DE ' . mb_strtoupper(htmlspecialchars($userData->getName(), ENT_QUOTES, SITE_CODIFICATION)) . ' ' . mb_strtoupper(htmlspecialchars($userData->getSurname(), ENT_QUOTES, SITE_CODIFICATION)) : '' ?></h2>
         <?php if (isset($feedback['appointmentMessage']['alertClass']) && isset($feedback['appointmentMessage']['message'])): ?>
             <div class="d-flex d-column justify-content-center mt-5">
                 <div class="alert theme-border w-100 justify-content-center <?= $feedback['appointmentMessage']['alertClass'] ?>" role="alert">
@@ -70,7 +70,7 @@ require __DIR__ . '/partials/header.php';
                 </div>
             </div>
             <div class="col-5">
-                <h3 class="text-center"><?= isset($_GET['modificarCita']) ? 'Modificar cita' : 'Solicitar cita' ?></h3>
+                <h3 class="text-center"><?= isset($_GET['modificarCita']) ? 'MODIFICAR CITA' : 'SOLICITAR CITA' ?></h3>
                 <?php if (isset($_GET['modificarCita']) && $appointmentData === null): ?>
                     <div class="alert theme-secondary theme-border w-100 mt-5 justify-content-center" role="alert">
                         <p>No es posible modificar la cita seleccionada. Solicita <a href="<?= BASE_PATH ?>citaciones.php">aquí</a> una nueva cita o modifica otra cita.</p>
@@ -124,7 +124,7 @@ require __DIR__ . '/partials/header.php';
                         <?php if (isset($_GET['modificarCita']) && $appointmentData !== null): ?>
                             <input type="hidden" name="idAppointment" value="<?= $appointmentData->getId() ?>">
                         <?php endif; ?>
-                        <button type="submit" class="btn-solid theme-secondary mt-5"><?= isset($_GET['modificarCita']) ? 'Modificar cita' : 'Solicitar cita' ?></button>
+                        <button type="submit" class="btn-solid theme-inverse mt-5"><?= isset($_GET['modificarCita']) ? 'Modificar cita' : 'Solicitar cita' ?></button>
                         <?php if (isset($_GET['modificarCita'])): ?>
                             <a href="<?= BASE_PATH . (Auth::isAdmin() ? 'citaciones-administracion.php' . (isset($_GET['usuario']) ? '?usuario=' . $_GET['usuario'] : '') : 'citaciones.php') ?>"><button type="button" class="btn-solid theme-secondary mt-5 ms-5">Cancelar</button></a>
                         <?php endif; ?>
@@ -135,7 +135,7 @@ require __DIR__ . '/partials/header.php';
         <hr class="border-2 my-7">
     <?php endif; ?>
     <?php if (Auth::isAdmin()): ?>
-        <h2 class="text-center">Usuarios</h2>
+        <h2 class="text-center">USUARIOS</h2>
         <div class="table-responsive mt-5">
             <table class="table table-hover table-bordered">
                 <thead>

@@ -45,7 +45,7 @@ require __DIR__ . '/partials/header.php';
                         <?php if (isset($feedback['img']['feedbackClass']) && isset($feedback['img']['feedbackMessage'])): ?>
                             <div class="pt-1 ps-5 pe-5 <?= $feedback['img']['feedbackClass'] ?>"><?= $feedback['img']['feedbackMessage'] ?></div>
                         <?php endif; ?>
-                        <p class="pt-1 px-5 m-0"><small class="fg-2">Se admiten los siguientes formatos: <?= strtoupper(str_replace('.', '', implode(', ', array_values(FORM_IMG_ALLOWED_TYPES)))) ?>.</small></p>
+                        <p class="pt-1 px-5 m-0"><small class="fg-2">Se admiten los siguientes formatos: <?= mb_strtoupper(str_replace('.', '', implode(', ', array_values(FORM_IMG_ALLOWED_TYPES)))) ?>.</small></p>
                         <div class="form-floating mt-5">
                             <label for="title">Título *</label>
                             <input type="text" name="title" id="title" class="form-control <?= $feedback['title']['inputClass'] ?? '' ?>" maxlength="<?= FORM_NEWS_TITLE_MAX_RANGE ?>" value="<?= htmlspecialchars($feedback['title']['inputValue'] ?? ($newsData !== null ? $newsData->getTitle() : ''), ENT_QUOTES, SITE_CODIFICATION) ?>" placeholder="">

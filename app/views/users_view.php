@@ -22,7 +22,7 @@ require __DIR__ . '/partials/header.php';
         </div>
     <?php else: ?>
         <?php if (isset($_GET['registrarUsuario']) || $userData): ?>
-            <h2>Modificar usuario</h2>
+            <h2 class="text-center"><?= isset($_GET['registrarUsuario']) ? 'REGISTRAR USUARIO' : 'MODIFICAR USUARIO' ?></h2>
             <?php if (isset($feedback['userMessage']['alertClass']) && isset($feedback['userMessage']['message']) && $feedback['userMessage']['alertClass'] === 'theme-danger'): ?>
                 <div class="d-flex d-column justify-content-center mt-5">
                     <div class="alert theme-danger theme-border w-100 justify-content-center" role="alert">

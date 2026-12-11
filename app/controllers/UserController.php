@@ -42,9 +42,6 @@ class UserController {
     // Se define el método 'processForm()', que procesará tanto el formulario de registro como el de modificación de un usuario
     public function processForm(): void {
 
-        // Se declara la variable '$feedback', que recogerá textos y clases para enviar a la vista a través de la variable de sesión
-        $feedback = [];
-
         // Se recogen los datos del formulario
         $name = $_POST['name'] ?? '';
         $surname = $_POST['surname'] ?? '';
