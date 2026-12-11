@@ -107,8 +107,8 @@ class UserDAO {
 
     }
 
-    // Se define el método 'searchByEmail()', que retornará el usuario asociado al email si existe, o null si no existe o ha habido algún error
-    public function searchByEmail(string $email, int $idUser): ?User {
+    // Se define el método 'searchByEmail()', que retornará el usuario asociado al email si existe y es diferente al del id pasado por parámetro, si se ha pasado, o null si no existe o ha habido algún error
+    public function searchByEmail(string $email, ?int $idUser): ?User {
 
         // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
@@ -116,18 +116,33 @@ class UserDAO {
             $row = null;
 
             try {
-                $sentence = $this->pdo->prepare(
-                    'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
-                    FROM users_data user
-                    INNER JOIN users_login loginUser
-                        ON user.id_user = loginUser.id_user
-                    WHERE user.email = :email AND user.id_user <> :idUser'
-                );
 
-                $sentence->execute([
-                    ':email' => $email,
-                    ':idUser' => $idUser
-                ]);
+                if ($idUser === null) {
+                    $sentence = $this->pdo->prepare(
+                        'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
+                        FROM users_data user
+                        INNER JOIN users_login loginUser
+                            ON user.id_user = loginUser.id_user
+                        WHERE user.email = :email'
+                    );
+
+                    $sentence->execute([
+                        ':email' => $email
+                    ]);
+                } else {
+                    $sentence = $this->pdo->prepare(
+                        'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
+                        FROM users_data user
+                        INNER JOIN users_login loginUser
+                            ON user.id_user = loginUser.id_user
+                        WHERE user.email = :email AND user.id_user <> :idUser'
+                    );
+
+                    $sentence->execute([
+                        ':email' => $email,
+                        ':idUser' => $idUser
+                    ]);
+                }
 
                 $row = $sentence->fetch();
             } catch (PDOException $e) {
@@ -140,12 +155,13 @@ class UserDAO {
 
         }
 
+        // Si la conexión PDO es incorrecta o falla la consulta a la BBDD, se retorna null
         return null;
 
     }
 
-    // Se define el método 'searchByUserName()', que devolverá el usuario asociado al nombre de usuario si existe, o null si no existe o ha habido algún error
-    public function searchByUserName(string $userName, int $idUser): ?User {
+    // Se define el método 'searchByUserName()', que devolverá el usuario asociado al nombre de usuario si existe y es diferente al del id pasado por parámetro, si se ha pasado, o null si no existe o ha habido algún error
+    public function searchByUserName(string $userName, ?int $idUser): ?User {
 
         // Si la conexión PDO es correcta, se realiza la consulta
         if ($this->pdo) {
@@ -153,17 +169,31 @@ class UserDAO {
             $row = null;
 
             try {
-                $sentence = $this->pdo->prepare(
-                    'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
-                    FROM users_data user
-                    INNER JOIN users_login loginUser
-                        ON user.id_user = loginUser.id_user
-                    WHERE loginUser.usuario = :userName AND loginUser.id_user <> :idUser'
-                );
-                $sentence->execute([
-                    ':userName' => $userName,
-                    ':idUser' => $idUser
-                ]);
+
+                if ($idUser === null) {
+                    $sentence = $this->pdo->prepare(
+                        'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
+                        FROM users_data user
+                        INNER JOIN users_login loginUser
+                            ON user.id_user = loginUser.id_user
+                        WHERE loginUser.usuario = :userName'
+                    );
+                    $sentence->execute([
+                        ':userName' => $userName
+                    ]);
+                } else {
+                    $sentence = $this->pdo->prepare(
+                        'SELECT user.id_user, user.nombre, user.apellidos, user.email, user.telefono, user.fecha_de_nacimiento, user.direccion, user.sexo, loginUser.usuario, loginUser.password_hash, loginUser.rol
+                        FROM users_data user
+                        INNER JOIN users_login loginUser
+                            ON user.id_user = loginUser.id_user
+                        WHERE loginUser.usuario = :userName AND loginUser.id_user <> :idUser'
+                    );
+                    $sentence->execute([
+                        ':userName' => $userName,
+                        ':idUser' => $idUser
+                    ]);
+                }
 
                 $row = $sentence->fetch();
             } catch (PDOException $e) {

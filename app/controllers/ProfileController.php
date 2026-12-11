@@ -45,7 +45,7 @@ class ProfileController {
         $rol = $_POST['rol'] ?? '';
 
         // Se valida el formulario y se guarda el feedback en la variable '$modifyFeedback'
-        $modifyFeedback = FormValidator::validateForm('profile', '', $pass1, $pass2, $name, $surname, $email, $tel, $birth, $address, $sex, $rol);
+        $modifyFeedback = FormValidator::validateForm('profile', '', $pass1, $pass2, $name, $surname, $email, $tel, $birth, $address, $sex, $rol, (string) $_SESSION['user_id']);
 
         // Se obtienen los datos del usuario con la sesión iniciada
         $userDAO = new UserDAO();

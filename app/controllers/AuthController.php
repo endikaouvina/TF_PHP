@@ -45,7 +45,7 @@ class AuthController {
 
             // Se obtiene el usuario a partir de su nombre de usuario
             $userDao = new UserDAO();
-            $user = $userDao->searchByUserName($userName);
+            $user = $userDao->searchByUserName($loginFeedback['userName']['inputValue'], null);
 
             // Se comprueba si el usuario existe y si la contraseña es correcta
             if ($user) {

@@ -327,18 +327,18 @@ class FormValidator {
             $feedback['pass2']['feedbackMessage'] = 'El campo tiene un formato correcto, pero no coinciden las contraseñas.';
         }
 
-        // Se guarda en la variable $feedback si existe o no algún usuario con el email o el nombre de usuario introducidos; éste último, si no es el formulario de login
-        $userDao = new UserDAO();
+        // Si no es el formulario de login, se guarda en la variable '$feedback' si existe o no algún otro usuario con el email o el nombre de usuario introducidos
+        if ($formType !== 'login') {
+            $userDao = new UserDAO();
 
-        if ($feedback['idUser']['validated']) {
-            if ($userDao->searchByEmail($feedback['email']['inputValue'], $feedback['idUser']['inputValue'])) {
+            if ($feedback['email']['validated'] && $userDao->searchByEmail($feedback['email']['inputValue'], $feedback['idUser']['validated'] ? $feedback['idUser']['inputValue'] : null)) {
                 $feedback['email']['validated'] = false;
                 $feedback['email']['inputClass'] = 'is-invalid';
                 $feedback['email']['feedbackClass'] = 'invalid-feedback';
                 $feedback['email']['feedbackMessage'] = 'El campo tiene un formato correcto, pero ya hay un usuario con el email introducido.';
             }
 
-            if ($formType !== 'login' && $userDao->searchByUserName($feedback['userName']['inputValue'], $feedback['idUser']['inputValue'])) {
+            if ($feedback['userName']['validated'] && $userDao->searchByUserName($feedback['userName']['inputValue'], $feedback['idUser']['validated'] ? $feedback['idUser']['inputValue'] : null)) {
                 $feedback['userName']['validated'] = false;
                 $feedback['userName']['inputClass'] = 'is-invalid';
                 $feedback['userName']['feedbackClass'] = 'invalid-feedback';
