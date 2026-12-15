@@ -17,10 +17,10 @@ declare(strict_types=1);
 
 ?>
 <body class="d-flex flex-column min-vh-100">
-    <header class="bg-black bg-gradient fg-white">
+    <header class="lg:sticky-top bg-black bg-gradient fg-white py-3">
         <div class="container">
-            <h1><?= SITE_TITLE ?></h1>
-            <nav class="nav">
+            <h1 class="text-center"><?= SITE_TITLE ?></h1>
+            <nav class="nav justify-content-center">
                 <a href="<?= BASE_PATH ?>" class="nav-link <?= $indexActive ?? 'fg-white' ?>" aria-current="page">
                     <i class="fa-solid fa-house"></i> Inicio
                 </a>
@@ -64,4 +64,4 @@ declare(strict_types=1);
     </header>
 
     <!-- CONTENEDOR PRINCIPAL: AQUÍ SE INSERTARÁ EL CONTENIDO DE CADA VISITA -->
-    <main class="flex-grow-1 py-9">
+    <main class="flex-grow-1 <?= isset($indexActive) ? 'pt-9' : 'py-9' ?>">

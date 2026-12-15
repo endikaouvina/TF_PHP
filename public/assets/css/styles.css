@@ -14,13 +14,16 @@ div.form-floating:has(textarea) {
 }
 
 @media (width >= 1024px) {
-    .d-flex > .alert {
+    .d-flex > .alert:not(.card .alert) {
         width: 50%;
     }
 }
 
 /* Estilos propios */
 
+section:nth-child(even) {
+    background-color: #ddd;
+}
 .news-table img {
     max-width: 150px;
     max-height: 150px;

@@ -3,7 +3,7 @@
 // Se desactiva la conversión automática de tipos de variables
 declare(strict_types=1);
 
-// Se incorporan los modelos necesarios
+// Se incorporan las clases necesarias
 require_once dirname(__DIR__) . '/core/FormValidator.php';
 require_once dirname(__DIR__) . '/models/NewsDAO.php';
 

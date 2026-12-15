@@ -10,12 +10,14 @@ class Appointment {
     private ?int $id;
     private string $dateTime;
     private string $reason;
+    private ?string $name;
 
     // Se define el método constructor
-    public function __construct(?int $id, string $dateTime, string $reason) {
+    public function __construct(?int $id, string $dateTime, string $reason, ?string $name = null) {
         $this->id = $id;
         $this->dateTime = $dateTime;
         $this->reason = $reason;
+        $this->name = $name;
     }
 
     // GETTERS: Métodos para consultar el valor de las propiedades
@@ -43,6 +45,10 @@ class Appointment {
 
     public function getReason(): string {
         return $this->reason;
+    }
+
+    public function getName(): string {
+        return $this->name;
     }
 
     // SETTERS: Métodos para modificar el valor de las propiedades

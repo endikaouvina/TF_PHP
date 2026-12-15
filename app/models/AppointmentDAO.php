@@ -20,7 +20,47 @@ class AppointmentDAO {
 
     // Se define el método 'appointmentConstruct()', que construirá un objeto de la entidad 'Appointment' con los datos de una fila de una consulta
     private function AppointmentConstruct(array $row): Appointment {
-        return new Appointment($row['id_cita'], $row['fecha_cita'], $row['motivo_cita']);
+        return new Appointment(
+            $row['id_cita'],
+            $row['fecha_cita'],
+            $row['motivo_cita'],
+            $row['nombre']
+        );
+    }
+
+    // Se define el método 'lastApt()', que retornará los datos de la próxima cita de cualquier usuario
+    public function lastApt(): ?Appointment {
+
+        // Si la conexión PDO es correcta, se realiza la consulta
+        if ($this->pdo) {
+
+            $row = null;
+
+            try {
+                $sentence = $this->pdo->query(
+                    'SELECT apt.id_cita, apt.fecha_cita, apt.motivo_cita, user.nombre
+                    FROM citas apt
+                    INNER JOIN users_data user
+                        ON apt.id_user = user.id_user
+                    WHERE apt.fecha_cita > NOW()
+                    ORDER BY apt.fecha_cita ASC
+                    LIMIT 1'
+                );
+
+                $row = $sentence->fetch();
+            } catch (PDOException $e) {
+                return null;
+            }
+
+            if ($row !== null && $row !== false) {
+                return $this->AppointmentConstruct($row);
+            }
+
+        }
+
+        // Si la conexión PDO es incorrecta o falla la consulta a la BBDD, se retorna null
+        return null;
+
     }
 
     // Se define el método 'searchByIdUser()', que listará todas las citas de un usuario a través de su id
@@ -52,10 +92,47 @@ class AppointmentDAO {
 
             // Se convierte cada fila en un objeto de la entidad 'Appointment'
             foreach ($sentence as $row) {
-                $appointments[] = $this->appointmentConstruct($row);
+                $appointments[] = $this->AppointmentConstruct($row);
             }
 
             return $appointments;
+
+        }
+
+        // Si la conexión PDO es incorrecta o falla la consulta a la BBDD, se retorna null
+        return null;
+
+    }
+
+    // Se define el método 'searchByIdUserLastApt()', que retornará los datos de la próxima cita de un usuario a través de su id
+    public function searchByIdUserLastApt(int $idUser): ?Appointment {
+
+        // Si la conexión PDO es correcta, se realiza la consulta
+        if ($this->pdo) {
+
+            $row = null;
+
+            try {
+                $sentence = $this->pdo->prepare(
+                    'SELECT apt.id_cita, apt.fecha_cita, apt.motivo_cita
+                    FROM citas apt
+                    WHERE apt.id_user = :idUser AND apt.fecha_cita > NOW()
+                    ORDER BY apt.fecha_cita ASC
+                    LIMIT 1'
+                );
+
+                $sentence->execute([
+                    ':idUser' => $idUser
+                ]);
+
+                $row = $sentence->fetch();
+            } catch (PDOException $e) {
+                return null;
+            }
+
+            if ($row !== null && $row !== false) {
+                return $this->AppointmentConstruct($row);
+            }
 
         }
 

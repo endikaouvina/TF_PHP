@@ -69,6 +69,39 @@ class NewsDAO {
 
     }
 
+    // Se define el método 'lastNews()', que retornará la noticia más reciente si existe, o null si no existe o ha habido algún error
+    public function lastNews(): ?News {
+
+        // Si la conexión PDO es correcta, se realiza la consulta
+        if ($this->pdo) {
+
+            $row = null;
+
+            try {
+                $sentence = $this->pdo->query(
+                    'SELECT news.id_noticia, news.titulo, news.imagen, news.texto, news.fecha, news.id_user, user.nombre AS usuario
+                    FROM noticias news
+                    INNER JOIN users_data user
+                        ON news.id_user = user.id_user
+                    ORDER BY news.fecha DESC
+                    LIMIT 1'
+                );
+
+                $row = $sentence->fetch();
+            } catch (PDOException $e) {
+                return null;
+            }
+
+            if ($row !== null && $row !== false) {
+                return $this->NewsConstruct($row);
+            }
+
+        }
+
+        return null;
+
+    }
+
     // Se define el método 'searchById()', que retornará la noticia asociada al id si existe, o null si no existe o ha habido algún error
     public function searchById(int $idNews): ?News {
 
