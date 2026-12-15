@@ -103,7 +103,7 @@ class AppointmentController {
             $appointmentDAO = new AppointmentDAO();
 
             // Se busca en la BBDD si existe alguna cita con la fecha y hora seleccionadas
-            $appointmentExists = $appointmentDAO->searchByDateTime($feedback['dateTime'], (int) $idUser);
+            $appointmentExists = $appointmentDAO->searchByDateTime($feedback['dateTime'], (int) $feedback['idAppointment']['inputValue'], (int) $idUser);
 
             // Si se ha encontrado alguna cita coincidente, en la variable de sesión se guarda el contenido de la variable '$feedback' y el mensaje de cita ya existente; de lo contrario, se continúa con el proceso de validación
             if ($appointmentExists) {

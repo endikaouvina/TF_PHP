@@ -177,7 +177,7 @@ class AppointmentDAO {
     }
 
     // Se define el método 'searchByDateTime()', que obtendrá los datos de una cita que coincida con la fecha y hora pasadas en el parámetro, entre las citas correspondientes al usuario que ha iniciado la sesión
-    public function searchByDateTime(string $dateTime, int $idUser): ?Appointment {
+    public function searchByDateTime(string $dateTime, int $idAppointment, int $idUser): ?Appointment {
 
         if ($this->pdo) {
 
@@ -187,11 +187,14 @@ class AppointmentDAO {
                 $sentence = $this->pdo->prepare(
                     'SELECT apt.id_cita, apt.fecha_cita, apt.motivo_cita
                     FROM citas apt
-                    WHERE apt.id_user = :idUser AND apt.fecha_cita = :dateTimeApt'
+                    WHERE apt.id_user = :idUser
+                        AND apt.id_cita <> :idAppointment
+                        AND apt.fecha_cita = :dateTimeApt'
                 );
 
                 $sentence->execute([
                     ':idUser' => $idUser,
+                    ':idAppointment' => $idAppointment,
                     ':dateTimeApt' => $dateTime
                 ]);
 
