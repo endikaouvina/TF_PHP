@@ -13,7 +13,7 @@ class Appointment {
     private ?string $name;
 
     // Se define el método constructor
-    public function __construct(?int $id, string $dateTime, string $reason, ?string $name) {
+    public function __construct(?int $id, string $dateTime, string $reason, ?string $name = null) {
         $this->id = $id;
         $this->dateTime = $dateTime;
         $this->reason = $reason;

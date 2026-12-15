@@ -107,7 +107,7 @@ require __DIR__ . '/partials/header.php';
                         <?php endif; ?>
                         <div class="form-floating mt-5">
                             <label for="reason">Motivo *</label>
-                            <textarea name="reason" id="reason" class="form-control <?= $feedback['reason']['inputClass'] ?? '' ?>" maxlength="10" placeholder=""><?= htmlspecialchars($feedback['reason']['inputValue'] ?? $appointmentData?->getReason() ?? '', ENT_QUOTES, SITE_CODIFICATION) ?></textarea>
+                            <textarea name="reason" id="reason" class="form-control <?= $feedback['reason']['inputClass'] ?? '' ?>" maxlength="<?= FORM_REASON_MAX_RANGE ?>" placeholder=""><?= htmlspecialchars($feedback['reason']['inputValue'] ?? $appointmentData?->getReason() ?? '', ENT_QUOTES, SITE_CODIFICATION) ?></textarea>
                         </div>
                         <?php if (isset($feedback['reason']['feedbackClass']) && isset($feedback['reason']['feedbackMessage'])): ?>
                             <div class="pt-1 ps-5 pe-5 <?= $feedback['reason']['feedbackClass'] ?>"><?= $feedback['reason']['feedbackMessage'] ?></div>
