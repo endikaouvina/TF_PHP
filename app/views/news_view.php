@@ -25,6 +25,14 @@ require __DIR__ . '/partials/header.php';
                 <h3 class="card-title h4"><?= htmlspecialchars($newsData->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></h3>
                 <p class="card-text"><?= nl2br(htmlspecialchars($newsData->getText(), ENT_QUOTES, SITE_CODIFICATION)) ?></p>
                 <p class="card-text"><small class="fg-2"><?= htmlspecialchars($newsData->getDateTime(), ENT_QUOTES, SITE_CODIFICATION) ?> - <?= htmlspecialchars($newsData->getUserName(), ENT_QUOTES, SITE_CODIFICATION) ?></small></p>
+                <?php if (Auth::isAdmin()): ?>
+                    <div class="d-flex justify-content-center">
+                        <div class="alert flex-column theme-info theme-border w-100 align-items-center" role="alert">
+                            <p class="h4">¿Quieres modificar esta noticia?</p>
+                            <p>Hazlo <a href="<?= BASE_PATH ?>noticias-administracion.php?modificarNoticia=<?= $newsData->getIdNews() ?>">aquí</a>.</p>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
             <?php if ($key % 2 !== 0): ?>
                 <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-end w-50" loading="lazy" alt="">
@@ -36,6 +44,14 @@ require __DIR__ . '/partials/header.php';
                 <h3 class="card-title h4"><?= htmlspecialchars($newsData->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></h3>
                 <p class="card-text"><?= nl2br(htmlspecialchars($newsData->getText(), ENT_QUOTES, SITE_CODIFICATION)) ?></p>
                 <p class="card-text"><small class="fg-2"><?= htmlspecialchars($newsData->getDateTime(), ENT_QUOTES, SITE_CODIFICATION) ?> - <?= htmlspecialchars($newsData->getUserName(), ENT_QUOTES, SITE_CODIFICATION) ?></small></p>
+                <?php if (Auth::isAdmin()): ?>
+                    <div class="d-flex justify-content-center">
+                        <div class="alert flex-column theme-info theme-border w-100 align-items-center" role="alert">
+                            <p class="h4">¿Quieres modificar esta noticia?</p>
+                            <p>Hazlo <a href="<?= BASE_PATH ?>noticias-administracion.php?modificarNoticia=<?= $newsData->getIdNews() ?>">aquí</a>.</p>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     <?php endforeach; ?>
