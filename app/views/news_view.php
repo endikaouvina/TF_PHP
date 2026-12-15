@@ -19,7 +19,7 @@ require __DIR__ . '/partials/header.php';
     <?php foreach ($news as $key => $newsData): ?>
         <div class="card card-row d-none lg:d-flex w-100 mt-9">
             <?php if ($key % 2 === 0): ?>
-                <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-start w-50" <?= $key > 0 ? 'loading="lazy"' : '' ?> alt="">
+                <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-start w-50 object-fit-cover" <?= $key > 0 ? 'loading="lazy"' : '' ?> alt="">
             <?php endif; ?>
             <div class="card-body">
                 <h3 class="card-title h4"><?= htmlspecialchars($newsData->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></h3>
@@ -35,7 +35,7 @@ require __DIR__ . '/partials/header.php';
                 <?php endif; ?>
             </div>
             <?php if ($key % 2 !== 0): ?>
-                <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-end w-50" loading="lazy" alt="">
+                <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-end w-50 object-fit-cover" loading="lazy" alt="">
             <?php endif; ?>
         </div>
         <div class="card d-flex lg:d-none w-100 mt-9">

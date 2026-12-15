@@ -17,7 +17,7 @@ require __DIR__ . '/partials/header.php';
         <h2 class="text-center">NOVEDADES</h2>
         <?php if ($newsData !== null): ?>
             <div class="card card-row d-none lg:d-flex w-100 mt-5">
-                <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-start w-50" alt="">
+                <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="card-img-start w-50 object-fit-cover" alt="">
                 <div class="card-body">
                     <h3 class="card-title h4"><?= htmlspecialchars($newsData->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></h3>
                     <p class="card-text"><?= nl2br(htmlspecialchars($newsData->getText(), ENT_QUOTES, SITE_CODIFICATION)) ?></p>
