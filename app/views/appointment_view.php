@@ -55,9 +55,9 @@ require __DIR__ . '/partials/header.php';
                                             </td>
                                         <?php else: ?>
                                             <td class="text-center align-middle">
-                                                <a href="<?= BASE_PATH ?>citaciones.php?<?= (Auth::isAdmin() && isset($_GET['usuario'])) ? 'usuario=' . $_GET['usuario'] . '&' : '' ?>modificarCita=<?= $row->getId() ?>">Modificar</a>
+                                                <a href="<?= BASE_PATH . $aptAdminActive ? 'citaciones-administracion.php' : 'citaciones.php' ?>?<?= (Auth::isAdmin() && isset($_GET['usuario'])) ? 'usuario=' . $_GET['usuario'] . '&' : '' ?>modificarCita=<?= $row->getId() ?>">Modificar</a>
                                             </td>
-                                            <td class="text-center align-middle"><a href="<?= BASE_PATH ?>citaciones.php?<?= (Auth::isAdmin() && isset($_GET['usuario'])) ? 'usuario=' . $_GET['usuario'] . '&' : '' ?>eliminarCita=<?= $row->getId() ?>">Eliminar</a></td>
+                                            <td class="text-center align-middle"><a href="<?= BASE_PATH . $aptAdminActive ? 'citaciones-administracion.php' : 'citaciones.php' ?>?<?= (Auth::isAdmin() && isset($_GET['usuario'])) ? 'usuario=' . $_GET['usuario'] . '&' : '' ?>eliminarCita=<?= $row->getId() ?>">Eliminar</a></td>
                                         <?php endif; ?>
                                     </tr>
                                 <?php endforeach; ?>
