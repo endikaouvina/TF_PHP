@@ -15,7 +15,7 @@ class UserDAO {
 
     // Se define el método constructor de la clase, que establecerá la conexión a la BBDD y la asignará a '$pdo'
     public function __construct() {
-        $this->pdo = Database::dbConnect('app/models/UserDAO.php');
+        $this->pdo = Database::dbConnect();
     }
 
     // Se define el método 'UserConstruct()', que construirá un objeto de la entidad 'User' con los datos de una fila de una consulta

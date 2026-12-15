@@ -13,7 +13,7 @@ class Database {
     private static ?PDO $connection = null;
 
     // Se define el método estático 'bd_connect()', que devuelve la conexión
-    public static function dbConnect(string $path): ?PDO {
+    public static function dbConnect(): ?PDO {
 
         // Si no existe una conexión, se crea
         if (self::$connection === null) {
