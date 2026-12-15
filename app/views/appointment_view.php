@@ -16,6 +16,7 @@ require __DIR__ . '/partials/header.php';
 /** @var ?Appointment $appointmentData */
 /** @var User[] $users */
 /** @var User $userData */
+/** @var ?string $aptAdminActive */
 
 ?>
 
@@ -76,7 +77,7 @@ require __DIR__ . '/partials/header.php';
                         <p>No es posible modificar la cita seleccionada. Solicita <a href="<?= BASE_PATH ?>citaciones.php">aquí</a> una nueva cita o modifica otra cita.</p>
                     </div>
                 <?php else: ?>
-                    <form action="<?= BASE_PATH ?>citaciones.php" method="post" class="mt-5">
+                    <form action="<?= BASE_PATH . $aptAdminActive ? 'citaciones-administracion.php' : 'citaciones.php' ?>" method="post" class="mt-5">
                         <div class="form-floating mt-5">
                             <label for="date">Fecha *</label>
                             <input type="text" name="date" id="date" class="form-control <?= $feedback['date']['inputClass'] ?? '' ?>" data-bs-toggle="datepicker" data-bs-date-min="<?= date('Y-m-d') ?>" data-bs-date-max="<?= FORM_DATE_MAX ?>" data-bs-locale="es-ES" data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'
