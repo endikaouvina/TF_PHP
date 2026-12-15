@@ -5,11 +5,11 @@ CREATE DATABASE IF NOT EXISTS tf_php CHARACTER SET utf8mb4 COLLATE utf8mb4_spani
 USE tf_php;
 
 /* Se crea la tabla 'users_data' */
-CREATE TABLE users_data (
+CREATE TABLE IF NOT EXISTS users_data (
     id_user INT AUTO_INCREMENT NOT NULL,
     nombre VARCHAR(50) NOT NULL,
     apellidos VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(320) NOT NULL UNIQUE,
     telefono VARCHAR(30) NOT NULL,
     fecha_de_nacimiento DATE NOT NULL,
     direccion VARCHAR(255),
@@ -18,7 +18,7 @@ CREATE TABLE users_data (
 ) ENGINE = InnoDB;
 
 /* Se crea la tabla 'users_login' */
-CREATE TABLE users_login (
+CREATE TABLE IF NOT EXISTS users_login (
     id_login INT AUTO_INCREMENT NOT NULL,
     id_user INT NOT NULL UNIQUE,
     usuario VARCHAR(50) NOT NULL UNIQUE,
@@ -29,7 +29,7 @@ CREATE TABLE users_login (
 ) ENGINE = InnoDB;
 
 /* Se crea la tabla 'citas' */
-CREATE TABLE citas (
+CREATE TABLE IF NOT EXISTS citas (
     id_cita INT AUTO_INCREMENT NOT NULL,
     id_user INT NOT NULL,
     fecha_cita DATETIME NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE citas (
 ) ENGINE = InnoDB;
 
 /* Se crea la tabla 'noticias' */
-CREATE TABLE noticias (
+CREATE TABLE IF NOT EXISTS noticias (
     id_noticia INT AUTO_INCREMENT NOT NULL,
     titulo VARCHAR(255) NOT NULL UNIQUE,
     imagen VARCHAR(255) NOT NULL,
