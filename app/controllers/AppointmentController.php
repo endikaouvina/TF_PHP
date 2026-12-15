@@ -91,7 +91,7 @@ class AppointmentController {
         $idAppointment = $_POST['idAppointment'] ?? '';
 
         if (Auth::isUser()) {
-            $idUser = $_SESSION['user_id'];
+            $idUser = (string) $_SESSION['user_id'];
         }
 
         // Se valida el formulario y se guarda el feedback en la variable '$feedback'

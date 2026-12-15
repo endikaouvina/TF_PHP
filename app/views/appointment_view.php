@@ -79,7 +79,7 @@ require __DIR__ . '/partials/header.php';
                     <form action="<?= BASE_PATH ?>citaciones.php" method="post" class="mt-5">
                         <div class="form-floating mt-5">
                             <label for="date">Fecha *</label>
-                            <input type="text" name="date" id="date" class="form-control <?= $feedback['date']['inputClass'] ?? '' ?>" data-bs-toggle="datepicker" data-bs-date-min="<?= date('Y-m-d') ?>" data-bs-date-max="<?= date('Y-m-d', mktime(0, 0, 0, (int) date('m'), (int) date('d') + 90, (int) date('Y'))) ?>" data-bs-locale="es-ES"
+                            <input type="text" name="date" id="date" class="form-control <?= $feedback['date']['inputClass'] ?? '' ?>" data-bs-toggle="datepicker" data-bs-date-min="<?= date('Y-m-d') ?>" data-bs-date-max="<?= FORM_DATE_MAX ?>" data-bs-locale="es-ES" data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'
                             <?php if ((isset($feedback['date']['validated']) && isset($feedback['date']['inputValue']) && $feedback['date']['validated']) || (!isset($feedback) && isset($_GET['modificarCita']) && $appointmentData !== null)): ?>
                                 data-bs-selected-dates="<?= htmlspecialchars(json_encode([$feedback['date']['inputValue'] ?? $appointmentData->getDate()]), ENT_QUOTES, SITE_CODIFICATION) ?>"
                             <?php else: ?>

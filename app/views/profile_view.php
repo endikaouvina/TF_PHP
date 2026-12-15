@@ -15,21 +15,22 @@ require __DIR__ . '/partials/header.php';
 
 <!-- PANTALLA 'PERFIL' -->
 <div class="container">
-    <h2 class="text-center">Perfil</h2>
+    <h2 class="text-center">PERFIL</h2>
     <div class="row mt-5">
         <div class="col-7 border-end">
-            <p><strong>Nombre:</strong> <?= $user->getName() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=nombre">Modificar</a></p>
+            <h3 class="text-center">DATOS</h3>
+            <p class="mt-5"><strong>Nombre:</strong> <?= $user->getName() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=nombre">Modificar</a></p>
             <p><strong>Apellidos:</strong> <?= $user->getSurname() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=apellidos">Modificar</a></p>
             <p><strong>Email:</strong> <?= $user->getEmail() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=email">Modificar</a></p>
             <p><strong>Teléfono:</strong> <?= $user->getTel() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=telefono">Modificar</a></p>
-            <p><strong>Fecha de nacimiento:</strong> <?= $user->getBirth() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=fecha_de_nacimiento">Modificar</a></p>
+            <p><strong>Fecha de nacimiento:</strong> <?= $user->getUserBirth() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=fecha_de_nacimiento">Modificar</a></p>
             <p><strong>Dirección:</strong> <?= $user->getAddress() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=direccion">Modificar</a></p>
             <p><strong>Sexo:</strong> <?= $user->getSex() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=sexo">Modificar</a></p>
             <p><strong>Nombre de usuario:</strong> <?= $user->getUserName() ?></p>
             <p><strong>Contraseña:</strong> ************ · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=contrasena">Modificar</a></p>
         </div>
         <div class="col-5">
-            <h3 class="text-center">Modificar dato</h3>
+            <h3 class="text-center">MODIFICAR DATO</h3>
             <?php if (isset($_GET['modificarDato']) && in_array($_GET['modificarDato'], ['nombre', 'apellidos', 'email', 'telefono', 'fecha_de_nacimiento', 'direccion', 'sexo', 'nombre_de_usuario', 'contrasena'], true)): ?>
                 <form action="<?= BASE_PATH ?>perfil.php?modificarDato=<?= $_GET['modificarDato'] ?>" method="post" class="mt-5">
                     <?php if ($_GET['modificarDato'] === 'nombre'): ?>
@@ -55,7 +56,7 @@ require __DIR__ . '/partials/header.php';
                     <?php elseif ($_GET['modificarDato'] === 'fecha_de_nacimiento'): ?>
                         <div class="form-floating mt-5">
                             <label for="birth">Fecha de nacimiento *</label>
-                            <input type="text" name="birth" id="birth" class="form-control <?= $modifyFeedback['birth']['inputClass'] ?? '' ?>" data-bs-toggle="datepicker" data-bs-date-min="1900-01-01" data-bs-date-max="<?= date('Y-m-d') ?>" data-bs-locale="es-ES"
+                            <input type="text" name="birth" id="birth" class="form-control <?= $modifyFeedback['birth']['inputClass'] ?? '' ?>" data-bs-toggle="datepicker" data-bs-date-min="<?= FORM_BIRTH_MIN ?>" data-bs-date-max="<?= date('Y-m-d') ?>" data-bs-locale="es-ES" data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'
                             <?php if ((isset($modifyFeedback['birth']['validated']) && isset($modifyFeedback['birth']['inputValue']) && $modifyFeedback['birth']['validated']) || !isset($modifyFeedback)): ?>
                                 data-bs-selected-dates="<?= htmlspecialchars(json_encode([$modifyFeedback['birth']['inputValue'] ?? $user->getBirth()]), ENT_QUOTES, SITE_CODIFICATION) ?>"
                             <?php else: ?>
@@ -118,8 +119,8 @@ if (isset($modifyFeedback['userModified']) && !$modifyFeedback['userModified']) 
 ?>
                         </div>
                     <?php endif; ?>
-                    <a href="<?= BASE_PATH ?>perfil.php"><button type="button" class="btn-outline theme-secondary mt-5">Cancelar</button></a>
-                    <button type="submit" class="btn-solid theme-secondary mt-5 ms-5">Modificar dato</button>
+                    <button type="submit" class="btn-solid theme-inverse mt-5">Modificar dato</button>
+                    <a href="<?= BASE_PATH ?>perfil.php"><button type="button" class="btn-solid theme-secondary mt-5 ms-5">Cancelar</button></a>
                 </form>
             <?php else: ?>
                 <?php if (isset($modifyFeedback['userModified'])): ?>

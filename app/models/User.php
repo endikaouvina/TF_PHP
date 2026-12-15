@@ -71,6 +71,12 @@ class User {
         return $this->birth;
     }
 
+    public function getUserBirth(): string {
+        $dateTime = new DateTime($this->birth);
+
+        return $dateTime->format('d/m/Y');
+    }
+
     public function getAddress(): ?string {
         return $this->address;
     }

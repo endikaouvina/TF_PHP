@@ -126,16 +126,31 @@ class FormValidator {
             $valueValidated = filter_var($inputValue, FILTER_VALIDATE_EMAIL);
         } elseif ($inputName === 'birth' || $inputName === 'date') {
             $date = explode('/', str_replace(['-', '.'], '/', $inputValue));
-            $dateTime = DateTime::createFromFormat('!Y/m/d', $date[2] . '/' . $date[1] . '/' . $date[0]);
 
-            if (count($date) === 3 && $dateTime !== false && $dateTime->format('d/m/Y') === $inputValue) {
-                if ((int) $date[0] < 10) {
-                    $date[0] = '0' . $date[0];
+            // Si la fecha llega en formato [año, mes, día], se cambia a [día, mes, año]
+            if (count($date) === 3 && strlen($date[0]) === 4) {
+                $date = array_reverse($date);
+            }
+
+            // Se comprueba que sea una fecha válida
+            if (count($date) === 3 && ctype_digit($date[0]) && ctype_digit($date[1]) && ctype_digit($date[2]) && strlen($date[0]) <= 2 && strlen($date[1]) <= 2 && strlen($date[2]) === 4 && checkdate((int) $date[1], (int) $date[0], (int) $date[2])) {
+                $dateValidated = sprintf('%04d-%02d-%02d', (int) $date[2], (int) $date[1], (int) $date[0]);
+
+                if ($inputName === 'birth') {
+                    if ($dateValidated >= FORM_BIRTH_MIN && $dateValidated <= date('Y-m-d')) {
+                        $valueValidated = $dateValidated;
+                    } else {
+                        $regExMessage = 'La fecha tiene un formato correcto, pero no es válida. Tiene que estar entre ' . date('d/m/Y', strtotime(FORM_BIRTH_MIN)) . ' y ' . date('d/m/Y') . ', ambos inclusive.';
+                    }
                 }
-                if ((int) $date[1] < 10) {
-                    $date[1] = '0' . $date[1];
+
+                if ($inputName === 'date') {
+                    if ($dateValidated >= date('Y-m-d') && $dateValidated <= FORM_DATE_MAX) {
+                        $valueValidated = $dateValidated;
+                    } else {
+                        $regExMessage = 'La fecha tiene un formato correcto, pero no es válida. Tiene que estar entre ' . date('d/m/Y') . ' y ' . date('d/m/Y', strtotime(FORM_DATE_MAX)) . ', ambos inclusive.';
+                    }
                 }
-                $valueValidated = $date[2] . '-' . $date[1] . '-' . $date[0];
             }
         } elseif ($inputName === 'sex') {
             if (in_array($inputValue, ['Hombre', 'Mujer', 'No indicado'], true)) {
@@ -299,7 +314,7 @@ class FormValidator {
 
         $feedback['tel'] = self::validateValue('tel', $tel, FORM_TEL_MIN_RANGE, FORM_TEL_MAX_RANGE, FORM_TEL_REGEXP, "El campo tiene un formato incorrecto. Se admite un número de teléfono válido nacional (España) o internacional. Puede ir precedido por '+' o '00', y el prefijo del país.");
 
-        $feedback['birth'] = self::validateValue('birth', $birth, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una fecha válida, en formato dd/mm/aaaa, separada por barra (/), por guion (-) o por punto (.).");
+        $feedback['birth'] = self::validateValue('birth', $birth, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una fecha válida, en formato (d)d/(m)m/aaaa, separada por barra (/), por guion (-) o por punto (.).");
 
         $feedback['address'] = self::validateValue('address', $address, FORM_ADDRESS_MIN_RANGE, FORM_ADDRESS_MAX_RANGE, FORM_ADDRESS_REGEXP, "El campo tiene un formato incorrecto. Se admiten letras, cifras, espacios y los símbolos ' ’ º ª ° . , / # ( ) -. Debe empezar por una letra o cifra.");
 
@@ -356,9 +371,9 @@ class FormValidator {
         $feedback = [];
 
         // Se valida cada dato del formulario y se añade su feedback a la variable '$feedback'
-        $feedback['date'] = self::validateValue('date', $date, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una fecha válida, en formato dd/mm/aaaa, separada por barra (/), por guion (-) o por punto (.).");
+        $feedback['date'] = self::validateValue('date', $date, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una fecha válida, en formato (d)d/(m)m/aaaa, separada por barra (/), por guion (-) o por punto (.).");
 
-        $feedback['time'] = self::validateValue('time', $time, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una hora válida, en formato mm/hh, separada por dos puntos (:).");
+        $feedback['time'] = self::validateValue('time', $time, 0, 0, '', "El campo tiene un formato incorrecto. Se admite una hora válida, en formato hh/mm, separada por dos puntos (:).");
 
         $feedback['reason'] = self::validateValue('reason', $reason, FORM_REASON_MIN_RANGE, FORM_REASON_MAX_RANGE, FORM_REASON_REGEXP, "El campo tiene caracteres no permitidos.");
 

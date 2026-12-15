@@ -15,7 +15,7 @@ class RegisterController {
     public function showRegister(): void {
 
         // Se recuperan los posibles mensajes guardados en la sesión y se eliminan de la misma
-        $registerFeedback = $_SESSION['registerFeedback'] ?? null;
+        $feedback = $_SESSION['registerFeedback'] ?? null;
         unset($_SESSION['registerFeedback']);
 
         // Se entregan los datos a la vista

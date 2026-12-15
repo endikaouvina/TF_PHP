@@ -15,7 +15,7 @@ require __DIR__ . '/partials/header.php';
 
 <!-- FORMULARIO DE LOGIN -->
 <div class="container">
-    <h2 class="text-center">Iniciar sesión</h2>
+    <h2 class="text-center">INICIAR SESIÓN</h2>
     <?php if (isset($registerFeedback['userRegistered'])): ?>
     <div class="d-flex d-column justify-content-center mt-5">
         <div class="alert theme-success theme-border w-100 justify-content-center" role="alert">
@@ -39,7 +39,7 @@ require __DIR__ . '/partials/header.php';
             </div>
         <?php endif; ?>
         <p class="fg-secondary mt-5 mb-0">* Campo obligatorio</p>
-        <button type="submit" class="btn-solid theme-secondary mt-5">Iniciar sesión</button>
+        <button type="submit" class="btn-solid theme-inverse mt-5">Iniciar sesión</button>
     </form>
     <div class="d-flex d-column justify-content-center mt-5">
         <div class="alert theme-secondary theme-border w-100 justify-content-center" role="alert">
