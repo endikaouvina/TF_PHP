@@ -14,8 +14,8 @@ class IndexController {
     public function showIndex(): void {
 
         // Se recuperan los posibles mensajes guardados en la sesión y se eliminan de la misma
-        $registerFeedback = $_SESSION['success'] ?? null;
-        unset($_SESSION['success']);
+        $feedback = $_SESSION['feedback'] ?? null;
+        unset($_SESSION['feedback']);
 
         // Se obtienen los datos de la noticia más reciente
         $newsDAO = new NewsDAO();

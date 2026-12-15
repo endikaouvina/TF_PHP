@@ -8,12 +8,20 @@ require __DIR__ . '/partials/head.php';
 require __DIR__ . '/partials/header.php';
 
 // Se recogen las variables de otros archivos
+/** @var array $feedback */
 /** @var ?News $newsData */
 /** @var ?Appointment $appointment */
 
 ?>
 <section>
     <div class="container">
+        <?php if (isset($feedback['session']['message'])): ?>
+        <div class="d-flex justify-content-center my-5">
+            <div class="alert theme-success theme-border w-100 justify-content-center" role="alert">
+                <p><?= $feedback['session']['message'] ?></p>
+            </div>
+        </div>
+    <?php endif; ?>
         <h2 class="text-center">NOVEDADES</h2>
         <?php if ($newsData !== null): ?>
             <div class="card card-row d-none lg:d-flex w-100 mt-5">

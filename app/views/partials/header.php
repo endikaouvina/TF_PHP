@@ -47,7 +47,7 @@ declare(strict_types=1);
                     <a href="<?= BASE_PATH ?>perfil.php" class="nav-link <?= $profileActive ?? 'fg-white' ?>">
                         <i class="fa-solid fa-user"></i> Perfil
                     </a>
-                    <a href="<?= BASE_PATH ?>logout.php" class="nav-link <?= $logoutActive ?? 'fg-white' ?>">
+                    <a href="<?= BASE_PATH ?>logout.php" class="nav-link fg-white">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión
                     </a>
                 <?php endif; ?>

@@ -36,10 +36,6 @@ class AuthController {
         // Se valida el formulario y se guarda el feedback en la variable '$loginFeedback'
         $loginFeedback = FormValidator::validateForm('login', $userName, $pass);
 
-        /*echo '<pre>';
-        var_dump($loginFeedback);
-        echo '</pre>';*/
-
         // Si los datos recibidos se validan correctamente, se continúa con el proceso de login
         if ($loginFeedback['userName']['validated'] && $loginFeedback['pass1']['validated']) {
 
@@ -56,7 +52,9 @@ class AuthController {
 
                     $_SESSION['user_id'] = $user->getId();
                     $_SESSION['rol'] = $user->getRol();
-                    $_SESSION['success'] = 'Sesión iniciada correctamente.';
+                    $_SESSION['feedback']['session'] = [
+                        'message' => 'Se ha iniciado sesión correctamente.'
+                    ];
 
                     header('Location: ' . BASE_PATH);
                     exit();
@@ -94,14 +92,13 @@ class AuthController {
             );
         }
 
-        // Se destruye la sesión por completo
-        session_destroy();
+        // Se regenera el id de sesión
+        session_regenerate_id(true);
 
-        // Se entregan los datos a la vista
-        $pageTitle = 'Cerrar sesión | ';
-        $logoutActive = 'active';
-
-        require dirname(__DIR__) . '/views/logout_view.php';
+        // Se guarda en la sesión el mensaje de confirmación
+        $_SESSION['feedback']['session'] = [
+            'message' => 'La sesión se ha cerrado correctamente.'
+        ];
 
         // Se redirige a la página de inicio
         header('Location: ' . BASE_PATH);
