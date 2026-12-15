@@ -15,10 +15,9 @@ require __DIR__ . '/partials/header.php';
 
 <!-- PANTALLA 'PERFIL' -->
 <div class="container">
-    <h2 class="text-center">PERFIL</h2>
     <div class="row mt-5">
         <div class="col-7 border-end">
-            <h3 class="text-center">DATOS</h3>
+            <h2 class="text-center">PERFIL</h2>
             <p class="mt-5"><strong>Nombre:</strong> <?= $user->getName() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=nombre">Modificar</a></p>
             <p><strong>Apellidos:</strong> <?= $user->getSurname() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=apellidos">Modificar</a></p>
             <p><strong>Email:</strong> <?= $user->getEmail() ?> · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=email">Modificar</a></p>
@@ -30,7 +29,7 @@ require __DIR__ . '/partials/header.php';
             <p><strong>Contraseña:</strong> ************ · <a href="<?= BASE_PATH ?>perfil.php?modificarDato=contrasena">Modificar</a></p>
         </div>
         <div class="col-5">
-            <h3 class="text-center">MODIFICAR DATO</h3>
+            <h2 class="text-center">MODIFICAR DATO</h2>
             <?php if (isset($_GET['modificarDato']) && in_array($_GET['modificarDato'], ['nombre', 'apellidos', 'email', 'telefono', 'fecha_de_nacimiento', 'direccion', 'sexo', 'nombre_de_usuario', 'contrasena'], true)): ?>
                 <form action="<?= BASE_PATH ?>perfil.php?modificarDato=<?= $_GET['modificarDato'] ?>" method="post" class="mt-5">
                     <?php if ($_GET['modificarDato'] === 'nombre'): ?>

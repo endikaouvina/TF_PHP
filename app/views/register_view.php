@@ -16,14 +16,14 @@ require __DIR__ . '/partials/header.php';
 <div class="container">
     <h2 class="text-center">REGISTRARSE</h2>
     <?php if (isset($registerFeedback['userRegistered'])): ?>
-    <div class="d-flex d-column justify-content-center mt-5">
+    <div class="d-flex justify-content-center mt-5">
         <div class="alert theme-danger theme-border w-100 justify-content-center" role="alert">
             <p><?= $registerFeedback['userRegistered'] ?></p>
         </div>
     </div>
     <?php endif; ?>
     <?php require __DIR__ . '/partials/register_form.php'; ?>
-    <div class="d-flex d-column justify-content-center mt-5">
+    <div class="d-flex justify-content-center mt-5">
         <div class="alert theme-secondary theme-border w-100 justify-content-center" role="alert">
             <p>¿Tienes ya una cuenta? Inicia sesión <a href="<?= BASE_PATH ?>login.php">aquí</a>.</p>
         </div>

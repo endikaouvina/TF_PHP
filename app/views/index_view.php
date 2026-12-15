@@ -26,7 +26,7 @@ require __DIR__ . '/partials/header.php';
                         <div class="d-flex justify-content-center">
                             <div class="alert flex-column theme-info theme-border w-100 align-items-center" role="alert">
                                 <p class="h4">¿Quieres modificar esta noticia?</p>
-                                <p>Hazlo <a href="<?= BASE_PATH ?>noticias-administración.php?modificarNoticia=<?= $newsData->getIdNews() ?>">aquí</a>.</p>
+                                <p>Hazlo <a href="<?= BASE_PATH ?>noticias-administracion.php?modificarNoticia=<?= $newsData->getIdNews() ?>">aquí</a>.</p>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -49,7 +49,7 @@ require __DIR__ . '/partials/header.php';
                 </div>
             </div>
         <?php else: ?>
-            <div class="d-flex d-column justify-content-center mt-5">
+            <div class="d-flex justify-content-center mt-5">
                 <div class="alert theme-secondary theme-contrast theme-border w-100 justify-content-center" role="alert">
                     <p>No hay noticias disponibles.</p>
                 </div>

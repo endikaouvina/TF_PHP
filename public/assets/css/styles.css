@@ -17,6 +17,9 @@ div.form-floating:has(textarea) {
     .d-flex > .alert:not(.card .alert) {
         width: 50%;
     }
+    form.w-100 {
+        width: 50%;
+    }
 }
 
 /* Estilos propios */

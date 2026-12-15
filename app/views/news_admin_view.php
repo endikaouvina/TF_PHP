@@ -20,7 +20,7 @@ require __DIR__ . '/partials/header.php';
     <?php if (isset($_GET['registrarNoticia']) || isset($_GET['modificarNoticia'])): ?>
         <h2 class="text-center align-middle"><?= isset($_GET['registrarNoticia']) ? 'REGISTRAR NOTICIA' : 'MODIFICAR NOTICIA' ?></h2>
         <?php if (isset($feedback['newsMessage']['alertClass']) && isset($feedback['newsMessage']['message']) && $feedback['newsMessage']['alertClass'] === 'theme-danger'): ?>
-            <div class="d-flex d-column justify-content-center mt-5">
+            <div class="d-flex justify-content-center mt-5">
                 <div class="alert theme-danger theme-border w-100 justify-content-center" role="alert">
                     <p><?= $feedback['newsMessage']['message'] ?></p>
                 </div>
@@ -32,7 +32,7 @@ require __DIR__ . '/partials/header.php';
                     <div class="md:col">
                         <div class="card mt-5">
                             <div class="card-header">Imagen actual:</div>
-                            <img src="<?= BASE_PATH . 'assets/img/news/' . htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="img-fluid" alt="">
+                            <img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($newsData->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" class="img-fluid" alt="">
                             <div class="card-footer"><small class="fg-2">Para mantener la misma imagen, no selecciones ninguna.</small></div>
                         </div>
                     </div>
@@ -76,7 +76,7 @@ require __DIR__ . '/partials/header.php';
     <!-- LISTADO DE NOTICIAS -->
     <h2 class="text-center">NOTICIAS</h2>
     <?php if (isset($feedback['newsMessage']['alertClass']) && isset($feedback['newsMessage']['message']) && !isset($_GET['registrarNoticia']) && !isset($_GET['modificarNoticia'])): ?>
-        <div class="d-flex d-column justify-content-center mt-5">
+        <div class="d-flex justify-content-center mt-5">
             <div class="alert theme-border w-100 justify-content-center <?= $feedback['newsMessage']['alertClass'] ?>" role="alert">
                 <p><?= $feedback['newsMessage']['message'] ?></p>
             </div>
@@ -102,7 +102,7 @@ require __DIR__ . '/partials/header.php';
                 <?php if ($news !== null && count($news) > 0): ?>
                     <?php foreach ($news as $new): ?>
                         <tr>
-                            <td class="text-center align-middle"><img src="<?= BASE_PATH . 'assets/img/news/' . htmlspecialchars($new->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" loading="lazy" alt=""></td>
+                            <td class="text-center align-middle"><img src="<?= BASE_PATH ?>assets/img/news/<?= htmlspecialchars($new->getImage(), ENT_QUOTES, SITE_CODIFICATION) ?>" loading="lazy" alt=""></td>
                             <td class="text-center align-middle"><?= htmlspecialchars($new->getTitle(), ENT_QUOTES, SITE_CODIFICATION) ?></td>
                             <td class="text-center align-middle">
                                 <div class="news-text"><?= nl2br(htmlspecialchars($new->getText(), ENT_QUOTES, SITE_CODIFICATION)) ?></div>

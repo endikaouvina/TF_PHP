@@ -17,7 +17,7 @@ require __DIR__ . '/partials/header.php';
     <?php if (isset($_GET['registrarUsuario']) || $userData): ?>
         <h2 class="text-center"><?= isset($_GET['registrarUsuario']) ? 'REGISTRAR USUARIO' : 'MODIFICAR USUARIO' ?></h2>
         <?php if (isset($feedback['userMessage']['alertClass']) && isset($feedback['userMessage']['message']) && $feedback['userMessage']['alertClass'] === 'theme-danger'): ?>
-            <div class="d-flex d-column justify-content-center mt-5">
+            <div class="d-flex justify-content-center mt-5">
                 <div class="alert theme-danger theme-border w-100 justify-content-center" role="alert">
                     <p><?= $feedback['userMessage']['message'] ?></p>
                 </div>
@@ -30,7 +30,7 @@ require __DIR__ . '/partials/header.php';
     <!-- LISTADO DE USUARIOS -->
     <h2 class="text-center">USUARIOS</h2>
     <?php if (isset($feedback['userMessage']['alertClass']) && isset($feedback['userMessage']['message']) && !isset($_GET['registrarUsuario']) && !isset($_GET['modificarUsuario'])): ?>
-        <div class="d-flex d-column justify-content-center mt-5">
+        <div class="d-flex justify-content-center mt-5">
             <div class="alert theme-border w-100 justify-content-center <?= $feedback['userMessage']['alertClass'] ?>" role="alert">
                 <p><?= $feedback['userMessage']['message'] ?></p>
             </div>

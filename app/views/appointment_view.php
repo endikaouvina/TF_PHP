@@ -22,17 +22,17 @@ require __DIR__ . '/partials/header.php';
 <!-- PANTALLA 'CITACIONES' -->
 <div class="container">
     <?php if ((Auth::isAdmin() && isset($_GET['usuario'])) || Auth::isUser()): ?>
-        <h2 class="text-center">CITACIONES <?= (Auth::isAdmin() && $userData !== null) ? 'DE ' . mb_strtoupper(htmlspecialchars($userData->getName(), ENT_QUOTES, SITE_CODIFICATION)) . ' ' . mb_strtoupper(htmlspecialchars($userData->getSurname(), ENT_QUOTES, SITE_CODIFICATION)) : '' ?></h2>
-        <?php if (isset($feedback['appointmentMessage']['alertClass']) && isset($feedback['appointmentMessage']['message'])): ?>
-            <div class="d-flex d-column justify-content-center mt-5">
-                <div class="alert theme-border w-100 justify-content-center <?= $feedback['appointmentMessage']['alertClass'] ?>" role="alert">
-                    <p><?= $feedback['appointmentMessage']['message'] ?></p>
-                </div>
-            </div>
-        <?php endif; ?>
         <div class="row mt-5">
-            <div class="col-7 border-end">
-                <div class="table-responsive">
+            <div class="col-7 border-end pe-7">
+                <h2 class="text-center">CITACIONES <?= (Auth::isAdmin() && $userData !== null) ? 'DE ' . mb_strtoupper(htmlspecialchars($userData->getName(), ENT_QUOTES, SITE_CODIFICATION)) . ' ' . mb_strtoupper(htmlspecialchars($userData->getSurname(), ENT_QUOTES, SITE_CODIFICATION)) : '' ?></h2>
+                <?php if (isset($feedback['appointmentMessage']['alertClass']) && isset($feedback['appointmentMessage']['message'])): ?>
+                    <div class="d-flex justify-content-center mt-5">
+                        <div class="alert theme-border w-100 justify-content-center <?= $feedback['appointmentMessage']['alertClass'] ?>" role="alert">
+                            <p><?= $feedback['appointmentMessage']['message'] ?></p>
+                        </div>
+                    </div>
+                <?php endif; ?>
+                <div class="table-responsive mt-5">
                     <table class="table table-hover table-bordered">
                         <thead>
                             <tr class="theme-secondary">
@@ -70,7 +70,7 @@ require __DIR__ . '/partials/header.php';
                 </div>
             </div>
             <div class="col-5">
-                <h3 class="text-center"><?= isset($_GET['modificarCita']) ? 'MODIFICAR CITA' : 'SOLICITAR CITA' ?></h3>
+                <h2 class="text-center"><?= isset($_GET['modificarCita']) ? 'MODIFICAR CITA' : 'SOLICITAR CITA' ?></h2>
                 <?php if (isset($_GET['modificarCita']) && $appointmentData === null): ?>
                     <div class="alert theme-secondary theme-border w-100 mt-5 justify-content-center" role="alert">
                         <p>No es posible modificar la cita seleccionada. Solicita <a href="<?= BASE_PATH ?>citaciones.php">aquí</a> una nueva cita o modifica otra cita.</p>
@@ -132,7 +132,9 @@ require __DIR__ . '/partials/header.php';
                 <?php endif; ?>
             </div>
         </div>
-        <hr class="border-2 my-7">
+        <?php if (Auth::isAdmin()): ?>
+            <hr class="border-2 my-7">
+        <?php endif; ?>
     <?php endif; ?>
     <?php if (Auth::isAdmin()): ?>
         <h2 class="text-center">USUARIOS</h2>

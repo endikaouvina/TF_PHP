@@ -11,7 +11,7 @@ require __DIR__ . '/partials/header.php';
 
 <!-- MENSAJE INFORMATIVO DE CIERRE DE SESIÓN -->
 <div class="container">
-    <div class="d-flex d-column justify-content-center">
+    <div class="d-flex justify-content-center">
         <div class="alert theme-info mb-5" role="alert">
             <p>Cerrando la sesión...</p>
         </div>

@@ -24,7 +24,7 @@ class AppointmentDAO {
             $row['id_cita'],
             $row['fecha_cita'],
             $row['motivo_cita'],
-            $row['nombre']
+            $row['nombre'] ?? null
         );
     }
 
