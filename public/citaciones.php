@@ -7,8 +7,8 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/config/config.php';
 require_once dirname(__DIR__) . '/config/debug.php';
 
-// Si no existe un usuario con la sesión iniciada, se le redirige a la página de login
-if (!Auth::isLogin()) {
+// Si no existe un usuario con la sesión iniciada y con rol 'user', se le redirige a la página de login
+if (!Auth::isUser()) {
     header('Location: ' . BASE_PATH . 'login.php');
     exit();
 }

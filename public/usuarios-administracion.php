@@ -7,6 +7,12 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/config/config.php';
 require_once dirname(__DIR__) . '/config/debug.php';
 
+// Si no existe un usuario con la sesión iniciada y con rol 'admin', se le redirige a la página de login
+if (!Auth::isAdmin()) {
+    header('Location: ' . BASE_PATH . 'login.php');
+    exit();
+}
+
 // Se incluye el controlador de la página de usuarios
 require_once dirname(__DIR__) . '/app/controllers/UserController.php';
 
